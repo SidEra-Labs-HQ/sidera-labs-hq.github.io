@@ -6,7 +6,7 @@
     "name": "SidGuard",
     "domain": "github.com/SidEra-Labs-HQ/sidguard",
     "url": "https://github.com/SidEra-Labs-HQ/sidguard",
-    "description": "Runs an AI agent or any script so that its database changes are held in a draft nobody else sees. When it finishes, one screen shows every row, statement and file it changed, and you apply or discard the whole session. Postgres and SQLite today.",
+    "description": "Runs an AI agent or any script with a safety net. Database changes stay in a draft nobody else sees, payments and emails wait for approval, rules decide what the agent may do, and a spending limit stops runaway AI bills. A live dashboard and one review screen let you apply or discard the whole session.",
     "platform": "Windows, macOS, Linux",
     "repo": "https://github.com/SidEra-Labs-HQ/sidguard",
     "icon": "assets/projects/sidguard-96.png",
