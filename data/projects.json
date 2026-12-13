@@ -1,5 +1,31 @@
 [
   {
+    "id": "sidfix",
+    "category": "Developer Tools",
+    "status": "Prototype",
+    "name": "SidFix",
+    "domain": "github.com/SidEra-Labs-HQ/sidfix",
+    "url": "https://github.com/SidEra-Labs-HQ/sidfix",
+    "description": "A command-line tool that explains error messages and how to fix them, from an offline database written by people who hit them first. AI is optional and only used when no entry matches.",
+    "platform": "Windows, macOS, Linux",
+    "repo": "https://github.com/SidEra-Labs-HQ/sidfix",
+    "icon": "assets/projects/sidfix-96.png",
+    "icon_2x": "assets/projects/sidfix-192.png"
+  },
+  {
+    "id": "sidweave",
+    "category": "AI Infrastructure",
+    "status": "Prototype",
+    "name": "SidWeave",
+    "domain": "github.com/FlashSpeedie/SidWeave",
+    "url": "https://github.com/FlashSpeedie/SidWeave",
+    "description": "A local, OpenAI-compatible service that sits between an AI agent and its models. It picks a model that fits your hardware, routes each request, and checks tool calls before and after they run. Local-first with Ollama; cloud providers are optional.",
+    "platform": "Python, Windows (primary), macOS, Linux",
+    "repo": "https://github.com/FlashSpeedie/SidWeave",
+    "icon": "assets/projects/sidweave-96.png",
+    "icon_2x": "assets/projects/sidweave-192.png"
+  },
+  {
     "id": "website",
     "category": "Digital Presence",
     "status": "Live",
@@ -8,6 +34,8 @@
     "url": "https://sidera-labs-hq.github.io/",
     "description": "The official public website of SidEra Labs, presenting its mission, areas of interest, projects and technical publications.",
     "platform": "GitHub Pages",
-    "repo": "https://github.com/SidEra-Labs-HQ/sidera-labs-hq.github.io"
+    "repo": "https://github.com/SidEra-Labs-HQ/sidera-labs-hq.github.io",
+    "icon": "assets/brand/sidera-mark-96.png",
+    "icon_2x": "assets/brand/sidera-mark-192.png"
   }
 ]

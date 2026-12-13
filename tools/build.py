@@ -110,9 +110,14 @@ def projects_block(root, compact=False):
     out = []
     for it in items:
         i = esc(it['id'])
+        icon = ''
+        if it.get('icon'):
+            src = esc(it['icon'])
+            src2 = esc(it.get('icon_2x', it['icon']))
+            icon = f'<img class="project-icon" src="{root}{src}" srcset="{root}{src} 1x, {root}{src2} 2x" width="48" height="48" alt="">'
         out.append(f'''<article class="project" aria-labelledby="proj-{i}">
 <div class="project-top"><p class="label">{esc(it['category'])}</p><p class="project-status"><span class="dot" aria-hidden="true"></span><span class="sr">Status: </span>{esc(it['status'])}</p></div>
-<h3 id="proj-{i}">{esc(it['name'])}</h3>
+<div class="project-name">{icon}<h3 id="proj-{i}">{esc(it['name'])}</h3></div>
 <p class="project-domain"><a class="ext" href="{esc(it['url'])}">{esc(it['domain'])}</a></p>
 <p class="project-desc">{esc(it['description'])}</p>
 <dl class="project-meta"><div><dt>Platform</dt><dd>{esc(it['platform'])}</dd></div>
