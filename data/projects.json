@@ -10,7 +10,9 @@
     "platform": "Windows, macOS, Linux",
     "repo": "https://github.com/SidEra-Labs-HQ/sidfix",
     "icon": "assets/projects/sidfix-96.png",
-    "icon_2x": "assets/projects/sidfix-192.png"
+    "icon_2x": "assets/projects/sidfix-192.png",
+    "icon_dark": "assets/projects/sidfix-dark-96.png",
+    "icon_dark_2x": "assets/projects/sidfix-dark-192.png"
   },
   {
     "id": "sidweave",
@@ -23,19 +25,8 @@
     "platform": "Python, Windows (primary), macOS, Linux",
     "repo": "https://github.com/FlashSpeedie/SidWeave",
     "icon": "assets/projects/sidweave-96.png",
-    "icon_2x": "assets/projects/sidweave-192.png"
-  },
-  {
-    "id": "website",
-    "category": "Digital Presence",
-    "status": "Live",
-    "name": "SidEra Labs Website",
-    "domain": "sidera-labs-hq.github.io",
-    "url": "https://sidera-labs-hq.github.io/",
-    "description": "The official public website of SidEra Labs, presenting its mission, areas of interest, projects and technical publications.",
-    "platform": "GitHub Pages",
-    "repo": "https://github.com/SidEra-Labs-HQ/sidera-labs-hq.github.io",
-    "icon": "assets/brand/sidera-mark-96.png",
-    "icon_2x": "assets/brand/sidera-mark-192.png"
+    "icon_2x": "assets/projects/sidweave-192.png",
+    "icon_dark": "assets/projects/sidweave-dark-96.png",
+    "icon_dark_2x": "assets/projects/sidweave-dark-192.png"
   }
 ]

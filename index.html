@@ -7,8 +7,10 @@
 <meta name="description" content="SidEra Labs is an independent engineering and research initiative exploring AI, software engineering, agent systems, advanced computing and robotics.">
 <link rel="canonical" href="https://sidera-labs-hq.github.io/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0F17" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="icon" href="./favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -85,7 +87,8 @@
 <header class="site-header">
 <div class="wrap bar">
 <a class="brand" href="./" aria-label="SidEra Labs, home"><img src="./assets/brand/sidera-mark-96.png" width="40" height="40" alt=""><span>SidEra <i>Labs</i></span></a>
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+<div class="bar-tools"><button class="theme-btn" type="button" aria-label="Switch colour theme" title="Switch colour theme"><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7a8.5 8.5 0 1 0 10.9 10.9z"/></svg></button><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+</div>
 <nav class="nav" id="site-nav" aria-label="Primary"><ul><li><a href="./" aria-current=page>Home</a></li><li><a href="./about/">About</a></li><li><a href="./research/">Research</a></li><li><a href="./projects/">Projects</a></li><li><a href="./insights/">Insights</a></li><li><a href="./contact/">Contact</a></li></ul></nav>
 </div>
 </header>
@@ -206,10 +209,10 @@
 <div class="label"><b>03</b><span>Projects</span></div>
 <div><h2 id="projects">Only what can be checked.</h2><p>A project is listed when there is a public repository or demonstration to inspect. Nothing here is padded.</p></div>
 </div>
-<div class="two">
-<div><article class="project" aria-labelledby="proj-sidfix">
+<div class="project-grid">
+<article class="project" aria-labelledby="proj-sidfix">
 <div class="project-top"><p class="label">Developer Tools</p><p class="project-status"><span class="dot" aria-hidden="true"></span><span class="sr">Status: </span>Prototype</p></div>
-<div class="project-name"><img class="project-icon" src="./assets/projects/sidfix-96.png" srcset="./assets/projects/sidfix-96.png 1x, ./assets/projects/sidfix-192.png 2x" width="48" height="48" alt=""><h3 id="proj-sidfix">SidFix</h3></div>
+<div class="project-name"><img class="project-icon only-light" src="./assets/projects/sidfix-96.png" srcset="./assets/projects/sidfix-96.png 1x, ./assets/projects/sidfix-192.png 2x" width="48" height="48" alt=""><img class="project-icon only-dark" src="./assets/projects/sidfix-dark-96.png" srcset="./assets/projects/sidfix-dark-96.png 1x, ./assets/projects/sidfix-dark-192.png 2x" width="48" height="48" alt=""><h3 id="proj-sidfix">SidFix</h3></div>
 <p class="project-domain"><a class="ext" href="https://github.com/SidEra-Labs-HQ/sidfix">github.com/SidEra-Labs-HQ/sidfix</a></p>
 <p class="project-desc">A command-line tool that explains error messages and how to fix them, from an offline database written by people who hit them first. AI is optional and only used when no entry matches.</p>
 <dl class="project-meta"><div><dt>Platform</dt><dd>Windows, macOS, Linux</dd></div>
@@ -217,26 +220,14 @@
 </article>
 <article class="project" aria-labelledby="proj-sidweave">
 <div class="project-top"><p class="label">AI Infrastructure</p><p class="project-status"><span class="dot" aria-hidden="true"></span><span class="sr">Status: </span>Prototype</p></div>
-<div class="project-name"><img class="project-icon" src="./assets/projects/sidweave-96.png" srcset="./assets/projects/sidweave-96.png 1x, ./assets/projects/sidweave-192.png 2x" width="48" height="48" alt=""><h3 id="proj-sidweave">SidWeave</h3></div>
+<div class="project-name"><img class="project-icon only-light" src="./assets/projects/sidweave-96.png" srcset="./assets/projects/sidweave-96.png 1x, ./assets/projects/sidweave-192.png 2x" width="48" height="48" alt=""><img class="project-icon only-dark" src="./assets/projects/sidweave-dark-96.png" srcset="./assets/projects/sidweave-dark-96.png 1x, ./assets/projects/sidweave-dark-192.png 2x" width="48" height="48" alt=""><h3 id="proj-sidweave">SidWeave</h3></div>
 <p class="project-domain"><a class="ext" href="https://github.com/FlashSpeedie/SidWeave">github.com/FlashSpeedie/SidWeave</a></p>
 <p class="project-desc">A local, OpenAI-compatible service that sits between an AI agent and its models. It picks a model that fits your hardware, routes each request, and checks tool calls before and after they run. Local-first with Ollama; cloud providers are optional.</p>
 <dl class="project-meta"><div><dt>Platform</dt><dd>Python, Windows (primary), macOS, Linux</dd></div>
 <div><dt>Source</dt><dd><a class="ext" href="https://github.com/FlashSpeedie/SidWeave">View repository<span class="sr"> for SidWeave on GitHub</span></a></dd></div></dl>
 </article>
-<article class="project" aria-labelledby="proj-website">
-<div class="project-top"><p class="label">Digital Presence</p><p class="project-status"><span class="dot" aria-hidden="true"></span><span class="sr">Status: </span>Live</p></div>
-<div class="project-name"><img class="project-icon" src="./assets/brand/sidera-mark-96.png" srcset="./assets/brand/sidera-mark-96.png 1x, ./assets/brand/sidera-mark-192.png 2x" width="48" height="48" alt=""><h3 id="proj-website">SidEra Labs Website</h3></div>
-<p class="project-domain"><a class="ext" href="https://sidera-labs-hq.github.io/">sidera-labs-hq.github.io</a></p>
-<p class="project-desc">The official public website of SidEra Labs, presenting its mission, areas of interest, projects and technical publications.</p>
-<dl class="project-meta"><div><dt>Platform</dt><dd>GitHub Pages</dd></div>
-<div><dt>Source</dt><dd><a class="ext" href="https://github.com/SidEra-Labs-HQ/sidera-labs-hq.github.io">View repository<span class="sr"> for SidEra Labs Website on GitHub</span></a></dd></div></dl>
-</article></div>
-<div class="panel">
-<h3>No research projects are listed yet</h3>
-<p>Three projects are listed today: SidFix and SidWeave, both early engineering prototypes, and this website, which is digital presence. None is a research result. Research projects will appear on the Projects page once they have a public repository, an honest status and stated limitations.</p>
-<p><a href="./projects/">See the listing standard <span aria-hidden="true">&rarr;</span></a></p>
 </div>
-</div>
+<p class="more-link"><a href="./projects/">How projects are listed <span aria-hidden="true">&rarr;</span></a></p>
 </div>
 </section>
 

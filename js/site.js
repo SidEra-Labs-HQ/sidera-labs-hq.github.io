@@ -4,6 +4,30 @@
   doc.classList.remove('no-js');
   doc.classList.add('js');
 
+  // Colour theme: follows the system until the visitor picks one, then remembers it.
+  var themeBtn = document.querySelector('.theme-btn');
+  if (themeBtn) {
+    var dark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    var current = function () {
+      var t = doc.getAttribute('data-theme');
+      if (t === 'light' || t === 'dark') return t;
+      return dark && dark.matches ? 'dark' : 'light';
+    };
+    var label = function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      themeBtn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+      themeBtn.setAttribute('title', 'Switch to ' + next + ' theme');
+    };
+    themeBtn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      doc.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) { /* private mode: still switches */ }
+      label();
+    });
+    if (dark && dark.addEventListener) dark.addEventListener('change', label);
+    label();
+  }
+
   var btn = document.querySelector('.menu-btn');
   var nav = document.getElementById('site-nav');
   if (btn && nav) {

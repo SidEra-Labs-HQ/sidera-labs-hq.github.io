@@ -107,14 +107,17 @@ def projects_block(root, compact=False):
     items = load_projects()
     if not items:
         return '<p>No verified public projects are listed yet.</p>'
-    out = []
+    out = ['<div class="project-grid">']
     for it in items:
         i = esc(it['id'])
         icon = ''
         if it.get('icon'):
             src = esc(it['icon'])
             src2 = esc(it.get('icon_2x', it['icon']))
-            icon = f'<img class="project-icon" src="{root}{src}" srcset="{root}{src} 1x, {root}{src2} 2x" width="48" height="48" alt="">'
+            icon = f'<img class="project-icon only-light" src="{root}{src}" srcset="{root}{src} 1x, {root}{src2} 2x" width="48" height="48" alt="">'
+            if it.get('icon_dark'):
+                d1, d2 = esc(it['icon_dark']), esc(it.get('icon_dark_2x', it['icon_dark']))
+                icon += f'<img class="project-icon only-dark" src="{root}{d1}" srcset="{root}{d1} 1x, {root}{d2} 2x" width="48" height="48" alt="">'
         out.append(f'''<article class="project" aria-labelledby="proj-{i}">
 <div class="project-top"><p class="label">{esc(it['category'])}</p><p class="project-status"><span class="dot" aria-hidden="true"></span><span class="sr">Status: </span>{esc(it['status'])}</p></div>
 <div class="project-name">{icon}<h3 id="proj-{i}">{esc(it['name'])}</h3></div>
@@ -123,6 +126,7 @@ def projects_block(root, compact=False):
 <dl class="project-meta"><div><dt>Platform</dt><dd>{esc(it['platform'])}</dd></div>
 <div><dt>Source</dt><dd><a class="ext" href="{esc(it['repo'])}">View repository<span class="sr"> for {esc(it['name'])} on GitHub</span></a></dd></div></dl>
 </article>''')
+    out.append('</div>')
     return '\n'.join(out)
 
 def posts_list(root, articles):
@@ -186,8 +190,10 @@ def layout(meta, body, root, url, nav_key, crumbs, noindex=False):
 <meta name="description" content="{esc(meta['description'])}">
 {canon}
 <meta name="robots" content="{robots}">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0F17" media="(prefers-color-scheme: dark)">
+<script>try{{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}}catch(e){{}}</script>
 <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{root}favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
@@ -216,7 +222,8 @@ def layout(meta, body, root, url, nav_key, crumbs, noindex=False):
 <header class="site-header">
 <div class="wrap bar">
 <a class="brand" href="{root}" aria-label="SidEra Labs, home"><img src="{root}assets/brand/sidera-mark-96.png" width="40" height="40" alt=""><span>SidEra <i>Labs</i></span></a>
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+<div class="bar-tools"><button class="theme-btn" type="button" aria-label="Switch colour theme" title="Switch colour theme"><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7a8.5 8.5 0 1 0 10.9 10.9z"/></svg></button><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+</div>
 <nav class="nav" id="site-nav" aria-label="Primary"><ul>{nav}</ul></nav>
 </div>
 </header>
