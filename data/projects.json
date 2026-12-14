@@ -311,5 +311,86 @@
     "license": "MIT",
     "version": "0.1.0",
     "keywords": "AI agents, model routing, Ollama, OpenAI-compatible, MCP"
+  },
+  {
+    "id": "siddesk",
+    "category": "Agent Readiness",
+    "status": "Prototype",
+    "name": "SidDesk",
+    "domain": "github.com/SidEra-Labs-HQ/siddesk",
+    "url": "https://github.com/SidEra-Labs-HQ/siddesk",
+    "description": "A front desk for AI agents. A small business pastes its website address, checks the profile SidDesk drafts, and gets an agent-friendly page, a WebMCP script, an MCP server and llms.txt, so assistants can ask questions and send booking, quote and message requests to one inbox. Runs on Cloudflare's free plan.",
+    "platform": "Web (Cloudflare Workers)",
+    "repo": "https://github.com/SidEra-Labs-HQ/siddesk",
+    "icon": "assets/projects/siddesk-96.png",
+    "icon_2x": "assets/projects/siddesk-192.png",
+    "icon_dark": "assets/projects/siddesk-dark-96.png",
+    "icon_dark_2x": "assets/projects/siddesk-dark-192.png",
+    "headline": "SidDesk: a front desk for AI agents",
+    "summary": "Free, open-source front desk that lets AI assistants book, ask for a quote and ask questions at a small business, with every request in one inbox.",
+    "intro": [
+      "People now ask an AI assistant to book a check-up, get a quote or find out if a shop is open on Sunday. Big shop platforms now switch on agent support for their own merchants, but a clinic on Squarespace or a plumber with an old WordPress theme gets nothing.",
+      "SidDesk reads the business's website, with a free AI model if one is set up and simple rules otherwise, and drafts a profile of services, prices, hours, contact details and FAQs. The owner checks and publishes it. Assistants can then read those details and send requests, but they can never confirm a booking, take a payment or change anything: the owner replies to every request."
+    ],
+    "features": [
+      [
+        "Agent-friendly page",
+        "A plain page at /b/<business> with booking, quote and message forms that any assistant that can browse can use today."
+      ],
+      [
+        "WebMCP and MCP",
+        "A one-line WebMCP script for the business's own site, and a remote MCP server for Claude, ChatGPT and other MCP clients."
+      ],
+      [
+        "Eight tools from one profile",
+        "Business info, services, opening hours, questions answered only from the approved profile, booking, quote and message requests, and request status."
+      ],
+      [
+        "llms.txt and JSON-LD",
+        "Machine-readable versions of the profile for language models and search engines."
+      ],
+      [
+        "One inbox",
+        "Requests sorted by urgency, with spam filtered out, and optional email alerts."
+      ],
+      [
+        "Privacy first",
+        "No analytics, ads or tracking cookies. Visitor IPs are kept only as salted hashes for rate limits."
+      ]
+    ],
+    "install": [
+      [
+        "Run it locally",
+        "git clone https://github.com/SidEra-Labs-HQ/siddesk\ncd siddesk\nnpm install\ncp .dev.vars.example .dev.vars\nnpm run db:migrate:local\nnpm run dev"
+      ],
+      [
+        "Deploy to Cloudflare's free plan",
+        "npx wrangler login\nnpx wrangler d1 create siddesk\n# copy the database_id into wrangler.jsonc\nnpm run db:migrate:remote\nnpx wrangler secret put HASH_SALT\nnpm run deploy"
+      ]
+    ],
+    "limits": [
+      "WebMCP is still in a Chrome origin trial, so until it ships widely the agent page and llms.txt do most of the work.",
+      "The rule-based website reader is best effort. AI does better on messy sites, and either way the owner checks the result.",
+      "Assistants can only send requests. Nothing is booked or paid for until the owner replies.",
+      "On Cloudflare's free plan each request gets 10 ms of CPU, so very large sites may be read only in part."
+    ],
+    "links": [
+      [
+        "GitHub repository",
+        "https://github.com/SidEra-Labs-HQ/siddesk"
+      ],
+      [
+        "Deployment guide",
+        "https://github.com/SidEra-Labs-HQ/siddesk/blob/main/docs/deploy.md"
+      ],
+      [
+        "Guide for AI agents",
+        "https://github.com/SidEra-Labs-HQ/siddesk/blob/main/docs/agents.md"
+      ]
+    ],
+    "language": "TypeScript",
+    "license": "MIT",
+    "version": "1.0.0",
+    "keywords": "AI agents, MCP, WebMCP, llms.txt, small business, Cloudflare Workers"
   }
 ]
