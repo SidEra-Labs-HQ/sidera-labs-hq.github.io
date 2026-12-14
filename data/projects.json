@@ -15,6 +15,21 @@
     "icon_dark_2x": "assets/projects/sidguard-dark-192.png"
   },
   {
+    "id": "sidcheck",
+    "category": "Agent Readiness",
+    "status": "Prototype",
+    "name": "SidCheck",
+    "domain": "github.com/SidEra-Labs-HQ/sidcheck",
+    "url": "https://github.com/SidEra-Labs-HQ/sidcheck",
+    "description": "Checks whether AI assistants can book, buy and contact on a website. It reads the site the way agents do and explains in plain words what would stop one, like buttons that aren't real buttons, fields without labels, cookie walls and sign-in walls, and how to fix each. Free, with no AI model or API key needed.",
+    "platform": "Python, Windows, macOS, Linux",
+    "repo": "https://github.com/SidEra-Labs-HQ/sidcheck",
+    "icon": "assets/projects/sidcheck-96.png",
+    "icon_2x": "assets/projects/sidcheck-192.png",
+    "icon_dark": "assets/projects/sidcheck-dark-96.png",
+    "icon_dark_2x": "assets/projects/sidcheck-dark-192.png"
+  },
+  {
     "id": "sidfix",
     "category": "Developer Tools",
     "status": "Prototype",
