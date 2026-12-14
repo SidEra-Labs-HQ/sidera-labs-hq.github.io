@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SidFix: plain-English fixes for error messages | SidEra Labs</title>
+<meta name="description" content="Open-source command-line tool that explains error messages and how to fix them, from an offline database written by people who hit them first.">
+<link rel="canonical" href="https://sidera-labs-hq.github.io/projects/sidfix/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0F17" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css"><meta property="og:site_name" content="SidEra Labs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SidFix: plain-English fixes for error messages | SidEra Labs">
+<meta property="og:description" content="Open-source command-line tool that explains error messages and how to fix them, from an offline database written by people who hit them first.">
+<meta property="og:url" content="https://sidera-labs-hq.github.io/projects/sidfix/">
+<meta property="og:image" content="https://sidera-labs-hq.github.io/assets/images/og-sidera-labs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SidEra Labs mark beside the line: Engineering the Next Era of Intelligence.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SidFix: plain-English fixes for error messages | SidEra Labs">
+<meta name="twitter:description" content="Open-source command-line tool that explains error messages and how to fix them, from an offline database written by people who hit them first.">
+<meta name="twitter:image" content="https://sidera-labs-hq.github.io/assets/images/og-sidera-labs.png">
+<meta name="twitter:image:alt" content="SidEra Labs mark beside the line: Engineering the Next Era of Intelligence.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://sidera-labs-hq.github.io/projects/sidfix/#software",
+   "name": "SidFix",
+   "url": "https://sidera-labs-hq.github.io/projects/sidfix/",
+   "description": "Open-source command-line tool that explains error messages and how to fix them, from an offline database written by people who hit them first.",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Windows, macOS, Linux",
+   "softwareVersion": "0.1.0",
+   "license": "https://opensource.org/licenses/MIT",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "author": {
+    "@id": "https://sidera-labs-hq.github.io/#organization"
+   },
+   "publisher": {
+    "@id": "https://sidera-labs-hq.github.io/#organization"
+   },
+   "keywords": "error messages, troubleshooting, command line, developer tools, offline",
+   "sameAs": [
+    "https://github.com/SidEra-Labs-HQ/sidfix",
+    "https://github.com/SidEra-Labs-HQ/sidfix/releases"
+   ],
+   "image": "https://sidera-labs-hq.github.io/assets/projects/sidfix-192.png",
+   "programmingLanguage": "Rust"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://sidera-labs-hq.github.io/projects/sidfix/#webpage",
+   "url": "https://sidera-labs-hq.github.io/projects/sidfix/",
+   "name": "SidFix: plain-English fixes for error messages",
+   "description": "Open-source command-line tool that explains error messages and how to fix them, from an offline database written by people who hit them first.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://sidera-labs-hq.github.io/#website"
+   },
+   "publisher": {
+    "@id": "https://sidera-labs-hq.github.io/#organization"
+   },
+   "mainEntity": {
+    "@id": "https://sidera-labs-hq.github.io/projects/sidfix/#software"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://sidera-labs-hq.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Projects",
+     "item": "https://sidera-labs-hq.github.io/projects/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "SidFix",
+     "item": "https://sidera-labs-hq.github.io/projects/sidfix/"
+    }
+   ]
+  },
+  {
+   "@id": "https://sidera-labs-hq.github.io/#organization",
+   "@type": "Organization",
+   "name": "SidEra Labs",
+   "url": "https://sidera-labs-hq.github.io/"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="../../" aria-label="SidEra Labs, home"><img src="../../assets/brand/sidera-mark-96.png" width="40" height="40" alt=""><span>SidEra <i>Labs</i></span></a>
+<div class="bar-tools"><button class="theme-btn" type="button" aria-label="Switch colour theme" title="Switch colour theme"><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7a8.5 8.5 0 1 0 10.9 10.9z"/></svg></button><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+</div>
+<nav class="nav" id="site-nav" aria-label="Primary"><ul><li><a href="../../">Home</a></li><li><a href="../../about/">About</a></li><li><a href="../../research/">Research</a></li><li><a href="../../projects/" aria-current=page>Projects</a></li><li><a href="../../insights/">Insights</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../projects/">Projects</a></li><li aria-current="page">SidFix</li></ol></nav>
+<header class="page-head" style="border:0;padding-bottom:var(--s5)">
+<p class="label"><b>Developer Tools</b></p>
+<div class="project-name"><img class="project-icon only-light" src="../../assets/projects/sidfix-192.png" width="64" height="64" alt=""><img class="project-icon only-dark" src="../../assets/projects/sidfix-dark-192.png" width="64" height="64" alt=""><h1>SidFix</h1></div>
+<p class="lede">Open-source command-line tool that explains error messages and how to fix them, from an offline database written by people who hit them first.</p>
+<div class="actions"><a class="btn" href="https://github.com/SidEra-Labs-HQ/sidfix">View SidFix on GitHub <span class="arr" aria-hidden="true">&rarr;</span></a></div>
+</header>
+</div>
+<section class="section" style="padding-top:var(--s4)" aria-labelledby="what-sidfix">
+<div class="wrap"><div class="two"><div class="prose">
+<h2 id="what-sidfix" style="margin-top:0">What it does</h2><p>You&#x27;ve seen most errors before, and so has everyone else. The fix used to live in an old forum answer or a long GitHub issue.</p><p>SidFix keeps those fixes in one place, as short pages anyone can improve. Pipe a failing command into it, or paste the message, and it explains what happened and how to fix it. It works offline; AI is optional and only used when no entry matches.</p>
+<ul><li><strong>Pipe, run or paste.</strong> cargo build 2&gt;&amp;1 | sidfix, sidfix run -- npm install, or sidfix &quot;Permission denied (publickey)&quot;.</li><li><strong>78 checked entries.</strong> Node, npm and TypeScript, Python, git and SSH, Docker, Linux and Windows, Rust, Go and Java, each with real error output the build checks.</li><li><strong>Most likely cause first.</strong> Every fix gives Windows commands where they differ, and never tells you to switch off a safety check.</li><li><strong>Machine-readable.</strong> --json output lets editors, scripts and AI coding agents look up a human-checked fix before guessing.</li><li><strong>Optional AI.</strong> With --ai, it asks a local model (Ollama by default) only when no entry matches, and labels the answer as an unreviewed guess.</li><li><strong>Easy to extend.</strong> Entries are plain Markdown with a little TOML. sidfix new and sidfix lint help you add one.</li></ul>
+<h2 id="install-sidfix">Install</h2><h3>macOS and Linux</h3><pre><code>curl -fsSL https://raw.githubusercontent.com/SidEra-Labs-HQ/sidfix/main/scripts/install.sh | sh</code></pre><h3>Windows (PowerShell)</h3><pre><code>irm https://raw.githubusercontent.com/SidEra-Labs-HQ/sidfix/main/scripts/install.ps1 | iex</code></pre><h3>With Rust</h3><pre><code>cargo install sidfix</code></pre>
+<h2 id="limits-sidfix">Limits</h2><p>SidFix is an early prototype. Be aware that:</p><ul><li>78 entries is a start, not coverage: most errors don&#x27;t have an entry yet.</li><li>Some example error text was written from memory rather than pasted from a real run.</li><li>Matching uses regular expressions, so an entry stops matching if a tool rewords its error.</li><li>Entries are in English only, and --ai answers are unreviewed guesses.</li></ul>
+</div>
+<aside aria-labelledby="facts-sidfix"><h2 id="facts-sidfix" class="label" style="margin:0 0 var(--s3)">At a glance</h2>
+<div class="table-scroll"><table class="kv"><tbody><tr><th scope="row">Status</th><td>Prototype</td></tr><tr><th scope="row">Category</th><td>Developer Tools</td></tr><tr><th scope="row">Version</th><td>0.1.0</td></tr><tr><th scope="row">Platform</th><td>Windows, macOS, Linux</td></tr><tr><th scope="row">Language</th><td>Rust</td></tr><tr><th scope="row">License</th><td>MIT</td></tr></tbody></table></div>
+<h2 class="label" id="links-sidfix" style="margin:var(--s5) 0 var(--s3)">Links</h2><div class="prose"><ul aria-labelledby="links-sidfix"><li><a class="ext" href="https://github.com/SidEra-Labs-HQ/sidfix">GitHub repository</a></li><li><a class="ext" href="https://github.com/SidEra-Labs-HQ/sidfix/releases">Releases</a></li>
+<li><a href="../../projects/">All SidEra Labs projects</a></li></ul></div>
+</aside></div></div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="foot">
+<div>
+<a class="brand" href="../../" aria-label="SidEra Labs, home"><img src="../../assets/brand/sidera-mark-96.png" width="40" height="40" alt=""><span>SidEra <i>Labs</i></span></a>
+<p style="margin-top:1rem">An independent engineering and research initiative exploring intelligent systems, software, agents, advanced computing and robotics.</p>
+<p class="label" style="margin:0">Engineering the Next Era of Intelligence.</p>
+</div>
+<nav aria-label="Footer"><h2>Pages</h2><ul><li><a href="../../">Home</a></li><li><a href="../../about/">About</a></li><li><a href="../../research/">Research</a></li><li><a href="../../projects/">Projects</a></li><li><a href="../../insights/">Insights</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+<div><h2>Elsewhere</h2><ul>
+<li><a class="ext" href="https://github.com/SidEra-Labs-HQ">GitHub organization</a></li>
+<li><a href="../../contact/">How to reach us</a></li>
+<li><a href="../../about/#site-notes">Accessibility and site notes</a></li>
+<li><a href="../../sitemap.xml">Sitemap</a></li>
+</ul></div>
+</div>
+<div class="legal"><p>&copy; 2026 SidEra Labs</p></div>
+</div>
+</footer>
+<script src="../../js/site.js" defer></script>
+</body>
+</html>

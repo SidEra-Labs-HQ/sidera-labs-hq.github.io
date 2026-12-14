@@ -120,14 +120,72 @@ def projects_block(root, compact=False):
                 icon += f'<img class="project-icon only-dark" src="{root}{d1}" srcset="{root}{d1} 1x, {root}{d2} 2x" width="48" height="48" alt="">'
         out.append(f'''<article class="project" aria-labelledby="proj-{i}">
 <div class="project-top"><p class="label">{esc(it['category'])}</p><p class="project-status"><span class="dot" aria-hidden="true"></span><span class="sr">Status: </span>{esc(it['status'])}</p></div>
-<div class="project-name">{icon}<h3 id="proj-{i}">{esc(it['name'])}</h3></div>
+<div class="project-name">{icon}<h3 id="proj-{i}"><a href="{root}projects/{i}/">{esc(it['name'])}</a></h3></div>
 <p class="project-domain"><a class="ext" href="{esc(it['url'])}">{esc(it['domain'])}</a></p>
 <p class="project-desc">{esc(it['description'])}</p>
 <dl class="project-meta"><div><dt>Platform</dt><dd>{esc(it['platform'])}</dd></div>
 <div><dt>Source</dt><dd><a class="ext" href="{esc(it['repo'])}">View repository<span class="sr"> for {esc(it['name'])} on GitHub</span></a></dd></div></dl>
+<p class="more-link"><a href="{root}projects/{i}/">About {esc(it['name'])}<span class="sr">: features, install and limits</span> <span aria-hidden="true">&rarr;</span></a></p>
 </article>''')
     out.append('</div>')
     return '\n'.join(out)
+
+def project_meta(it):
+    """Front matter for a generated project page, with SoftwareApplication structured data."""
+    url = BASE + f"projects/{it['id']}/"
+    links = [u for _, u in it.get('links', [])]
+    app = {'@type': 'SoftwareApplication', '@id': url + '#software', 'name': it['name'], 'url': url,
+           'description': it.get('summary', it['description']), 'applicationCategory': 'DeveloperApplication',
+           'operatingSystem': it['platform'], 'softwareVersion': it.get('version', ''),
+           'license': f"https://opensource.org/licenses/{it.get('license', 'MIT')}",
+           'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
+           'author': {'@id': BASE + '#organization'}, 'publisher': {'@id': BASE + '#organization'},
+           'keywords': it.get('keywords', ''), 'sameAs': links,
+           'image': BASE + it.get('icon_2x', it.get('icon', 'assets/brand/sidera-mark-512.png'))}
+    if it.get('language'):
+        app['programmingLanguage'] = it['language']
+    return {'type': 'project', 'path': f"projects/{it['id']}/", 'title': it.get('headline', it['name']),
+            'crumb': it['name'], 'h1': it.get('headline', it['name']),
+            'description': it.get('summary', it['description']), 'app': app}
+
+def project_body(it):
+    """The page for one project: what it does, how to install it, its limits and where to find it."""
+    name, i = esc(it['name']), esc(it['id'])
+    icon = ''
+    if it.get('icon'):
+        icon = (f'<img class="project-icon only-light" src="{{{{root}}}}{esc(it["icon_2x"])}" width="64" height="64" alt="">'
+                f'<img class="project-icon only-dark" src="{{{{root}}}}{esc(it.get("icon_dark_2x", it["icon_2x"]))}" width="64" height="64" alt="">')
+    head = it['name']
+    intro = ''.join(f'<p>{esc(t)}</p>' for t in it.get('intro', [it['description']]))
+    feats = ''.join(f'<li><strong>{esc(a)}.</strong> {esc(b)}</li>' for a, b in it.get('features', []))
+    inst = ''.join(f'<h3>{esc(a)}</h3><pre><code>{esc(b)}</code></pre>' for a, b in it.get('install', []))
+    lims = ''.join(f'<li>{esc(t)}</li>' for t in it.get('limits', []))
+    links = ''.join(f'<li><a class="ext" href="{esc(u)}">{esc(a)}</a></li>' for a, u in it.get('links', []))
+    facts = ''.join(f'<tr><th scope="row">{k}</th><td>{esc(v)}</td></tr>' for k, v in
+                    [('Status', it['status']), ('Category', it['category']), ('Version', it.get('version', '')),
+                     ('Platform', it['platform']), ('Language', it.get('language', '')), ('License', it.get('license', ''))] if v)
+    return f'''<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{{{{root}}}}">Home</a></li><li><a href="{{{{root}}}}projects/">Projects</a></li><li aria-current="page">{name}</li></ol></nav>
+<header class="page-head" style="border:0;padding-bottom:var(--s5)">
+<p class="label"><b>{esc(it['category'])}</b></p>
+<div class="project-name">{icon}<h1>{esc(head)}</h1></div>
+<p class="lede">{esc(it.get('summary', it['description']))}</p>
+<div class="actions"><a class="btn" href="{esc(it['repo'])}">View {name} on GitHub <span class="arr" aria-hidden="true">&rarr;</span></a></div>
+</header>
+</div>
+<section class="section" style="padding-top:var(--s4)" aria-labelledby="what-{i}">
+<div class="wrap"><div class="two"><div class="prose">
+<h2 id="what-{i}" style="margin-top:0">What it does</h2>{intro}
+<ul>{feats}</ul>
+<h2 id="install-{i}">Install</h2>{inst}
+<h2 id="limits-{i}">Limits</h2><p>{name} is an early {esc(it['status'].lower())}. Be aware that:</p><ul>{lims}</ul>
+</div>
+<aside aria-labelledby="facts-{i}"><h2 id="facts-{i}" class="label" style="margin:0 0 var(--s3)">At a glance</h2>
+<div class="table-scroll"><table class="kv"><tbody>{facts}</tbody></table></div>
+<h2 class="label" id="links-{i}" style="margin:var(--s5) 0 var(--s3)">Links</h2><div class="prose"><ul aria-labelledby="links-{i}">{links}
+<li><a href="{{{{root}}}}projects/">All SidEra Labs projects</a></li></ul></div>
+</aside></div></div>
+</section>'''
 
 def posts_list(root, articles):
     out = ['<ul class="post-list">']
@@ -160,6 +218,13 @@ def jsonld(meta, url, crumbs):
                'author': {'@id': BASE + '#organization'}, 'publisher': {'@id': BASE + '#organization'},
                'image': BASE + 'assets/images/og-sidera-labs.png', 'articleSection': meta.get('topic', '')}
         graph.append(art)
+    if meta.get('path') == 'projects/':
+        page['mainEntity'] = {'@type': 'ItemList', 'name': 'SidEra Labs projects', 'itemListElement': [
+            {'@type': 'ListItem', 'position': n + 1, 'url': BASE + f"projects/{it['id']}/", 'name': it['name']}
+            for n, it in enumerate(load_projects())]}
+    if t == 'project' and meta.get('app'):
+        graph.append(meta['app'])
+        page['mainEntity'] = {'@id': meta['app']['@id']}
     graph.append(page)
     if crumbs:
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
@@ -254,8 +319,9 @@ def layout(meta, body, root, url, nav_key, crumbs, noindex=False):
 </html>
 '''
 
-def render(rel):
-    meta, body = parse(os.path.join(SRC, rel))
+def render(rel=None, meta=None, body=None):
+    if rel is not None:
+        meta, body = parse(os.path.join(SRC, rel))
     path = meta['path']                      # e.g. '' or 'about/'
     depth = len([p for p in path.split('/') if p])
     root = '/' if meta.get('type') == 'notfound' else '../' * depth
@@ -272,6 +338,8 @@ def render(rel):
     if path:
         if path.startswith('insights/') and path != 'insights/':
             crumbs += [('Insights', BASE + 'insights/'), (meta.get('h1', meta['title']), url)]
+        elif path.startswith('projects/') and path != 'projects/':
+            crumbs += [('Projects', BASE + 'projects/'), (meta.get('crumb', meta['title']), url)]
         else:
             crumbs += [(meta.get('crumb', meta['title']), url)]
     else:
@@ -290,6 +358,8 @@ def main():
         for f in sorted(fs):
             if f.endswith('.html'):
                 metas.append(render(os.path.relpath(os.path.join(dp, f), SRC)))
+    for it in load_projects():
+        metas.append(render(meta=project_meta(it), body=project_body(it)))
     urls = sorted([m for m in metas if m.get('type') != 'notfound'], key=lambda m: (m['path'].count('/'), m['path']))
     # No <lastmod>: per-page modification dates are not tracked, and a build date would misstate them.
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

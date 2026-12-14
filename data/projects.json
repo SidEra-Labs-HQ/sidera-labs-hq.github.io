@@ -12,7 +12,74 @@
     "icon": "assets/projects/sidguard-96.png",
     "icon_2x": "assets/projects/sidguard-192.png",
     "icon_dark": "assets/projects/sidguard-dark-96.png",
-    "icon_dark_2x": "assets/projects/sidguard-dark-192.png"
+    "icon_dark_2x": "assets/projects/sidguard-dark-192.png",
+    "headline": "SidGuard: undo for AI agents' database changes",
+    "summary": "Open-source safety net for AI agents: database changes stay in a draft, payments and emails wait for approval, and you apply or discard the whole session.",
+    "intro": [
+      "Agents delete production tables, run terraform destroy and wipe folders. Undo for files exists. Undo for what an agent does to a database mostly doesn't, and that is where the expensive mistakes happen.",
+      "Run an agent or any script through SidGuard. Its database changes go into a draft nobody else sees, calls that change things wait for approval, your rules decide what it may do, and a spending limit stops runaway AI bills. One review screen lets you apply or discard the whole session."
+    ],
+    "features": [
+      [
+        "Postgres drafts",
+        "The agent connects through a local proxy that runs everything inside one open transaction on your real server. Apply commits it; discard rolls it back."
+      ],
+      [
+        "SQLite drafts",
+        "The agent gets a private copy. The review shows the exact rows added, changed and deleted, with before and after values."
+      ],
+      [
+        "File recording",
+        "Every file the agent touches is recorded with diffs, including .env, and discard puts it back."
+      ],
+      [
+        "Outside calls held for approval",
+        "Payments, emails and webhooks that change things are held until you apply. The agent gets a normal reply."
+      ],
+      [
+        "Rules and a spending limit",
+        "Allow, deny or ask for SQL, shell commands, file edits, tools and hosts. Anthropic and OpenAI calls are priced as they stream."
+      ],
+      [
+        "Live dashboard and timeline",
+        "A local page shows each statement, file change, call and refusal as it happens, with Allow and Deny buttons."
+      ]
+    ],
+    "install": [
+      [
+        "macOS and Linux",
+        "curl -fsSL https://raw.githubusercontent.com/SidEra-Labs-HQ/sidguard/main/scripts/install.sh | sh"
+      ],
+      [
+        "Windows (PowerShell)",
+        "irm https://raw.githubusercontent.com/SidEra-Labs-HQ/sidguard/main/scripts/install.ps1 | iex"
+      ],
+      [
+        "Run an agent",
+        "cd your-project\nsidguard init\nsidguard run -- claude"
+      ]
+    ],
+    "limits": [
+      "Postgres drafts end with the run: choosing to review later rolls the Postgres part back.",
+      "All of the agent's Postgres connections share one transaction, and changed rows stay locked until you decide. Use a development database.",
+      "Postgres review shows statements and row counts, not before and after values.",
+      "Files are recorded, not held: the agent sees its own edits straight away, and commits are listed but not undone.",
+      "Spending is an estimate from the token counts providers return, at list prices."
+    ],
+    "links": [
+      [
+        "GitHub repository",
+        "https://github.com/SidEra-Labs-HQ/sidguard"
+      ],
+      [
+        "Releases",
+        "https://github.com/SidEra-Labs-HQ/sidguard/releases"
+      ]
+    ],
+    "language": "Rust",
+    "license": "MIT",
+    "version": "0.2.0",
+    "keywords": "AI agents, agent safety, Postgres, SQLite, database rollback, Claude Code"
   },
   {
     "id": "sidcheck",
@@ -27,7 +94,73 @@
     "icon": "assets/projects/sidcheck-96.png",
     "icon_2x": "assets/projects/sidcheck-192.png",
     "icon_dark": "assets/projects/sidcheck-dark-96.png",
-    "icon_dark_2x": "assets/projects/sidcheck-dark-192.png"
+    "icon_dark_2x": "assets/projects/sidcheck-dark-192.png",
+    "headline": "SidCheck: can AI assistants use your website?",
+    "summary": "Free, open-source tool that checks whether AI assistants can book, buy and contact on your website, and explains in plain words what to fix.",
+    "intro": [
+      "More people now ask an AI assistant to book an appointment, order something or ask for a quote. The assistant opens the business's website and tries. If the site confuses it, it gives up quietly and picks someone else, and the owner never finds out.",
+      "SidCheck reads a site the way AI agents do, as a list of things to click or fill, each with a name, and reports what would stop one and how to fix it. It needs no AI model or API key, and it only reads pages: it never fills in or submits forms."
+    ],
+    "features": [
+      [
+        "Buttons that aren't buttons",
+        "A clickable <div> looks like a button to people, but agents reading the page structure can't find or press it."
+      ],
+      [
+        "Fields without labels",
+        "A grey hint like \"Jane Doe\" isn't a label, so agents have to guess what each field wants."
+      ],
+      [
+        "Pop-ups, sign-in walls and CAPTCHAs",
+        "Cookie walls that cover the page, booking that needs an account with no guest option, and visible CAPTCHA puzzles."
+      ],
+      [
+        "Bot protection and robots.txt",
+        "Firewalls that turn agents away, and robots.txt rules that block AI assistants when the aim was only to stop AI training."
+      ],
+      [
+        "Reports to share",
+        "A score out of 100, plain-language fixes, a shareable HTML report, JSON output and a --fail-under option for CI."
+      ],
+      [
+        "Studies across many sites",
+        "sidcheck-study scans a list of sites politely and writes a summary that names no sites."
+      ]
+    ],
+    "install": [
+      [
+        "Install and run",
+        "pip install sidcheck\npython -m playwright install chromium\nsidcheck yourclinic.com"
+      ],
+      [
+        "Shareable report",
+        "sidcheck yourclinic.com --html report.html"
+      ]
+    ],
+    "limits": [
+      "It reads pages; it doesn't book or buy, so some problems only show up when a real agent tries the task.",
+      "It follows links and buttons, so a booking flow behind a script-only widget may not be reached.",
+      "It runs a headless browser that says what it is. Sites that turn automated browsers away are reported as such, not worked around.",
+      "Most fixes also help screen-reader users, but SidCheck isn't a full accessibility audit."
+    ],
+    "links": [
+      [
+        "GitHub repository",
+        "https://github.com/SidEra-Labs-HQ/sidcheck"
+      ],
+      [
+        "PyPI package",
+        "https://pypi.org/project/sidcheck/"
+      ],
+      [
+        "Releases",
+        "https://github.com/SidEra-Labs-HQ/sidcheck/releases"
+      ]
+    ],
+    "language": "Python",
+    "license": "MIT",
+    "version": "0.1.0",
+    "keywords": "AI agents, agent readiness, accessibility, website testing, Playwright"
   },
   {
     "id": "sidfix",
@@ -42,7 +175,73 @@
     "icon": "assets/projects/sidfix-96.png",
     "icon_2x": "assets/projects/sidfix-192.png",
     "icon_dark": "assets/projects/sidfix-dark-96.png",
-    "icon_dark_2x": "assets/projects/sidfix-dark-192.png"
+    "icon_dark_2x": "assets/projects/sidfix-dark-192.png",
+    "headline": "SidFix: plain-English fixes for error messages",
+    "summary": "Open-source command-line tool that explains error messages and how to fix them, from an offline database written by people who hit them first.",
+    "intro": [
+      "You've seen most errors before, and so has everyone else. The fix used to live in an old forum answer or a long GitHub issue.",
+      "SidFix keeps those fixes in one place, as short pages anyone can improve. Pipe a failing command into it, or paste the message, and it explains what happened and how to fix it. It works offline; AI is optional and only used when no entry matches."
+    ],
+    "features": [
+      [
+        "Pipe, run or paste",
+        "cargo build 2>&1 | sidfix, sidfix run -- npm install, or sidfix \"Permission denied (publickey)\"."
+      ],
+      [
+        "78 checked entries",
+        "Node, npm and TypeScript, Python, git and SSH, Docker, Linux and Windows, Rust, Go and Java, each with real error output the build checks."
+      ],
+      [
+        "Most likely cause first",
+        "Every fix gives Windows commands where they differ, and never tells you to switch off a safety check."
+      ],
+      [
+        "Machine-readable",
+        "--json output lets editors, scripts and AI coding agents look up a human-checked fix before guessing."
+      ],
+      [
+        "Optional AI",
+        "With --ai, it asks a local model (Ollama by default) only when no entry matches, and labels the answer as an unreviewed guess."
+      ],
+      [
+        "Easy to extend",
+        "Entries are plain Markdown with a little TOML. sidfix new and sidfix lint help you add one."
+      ]
+    ],
+    "install": [
+      [
+        "macOS and Linux",
+        "curl -fsSL https://raw.githubusercontent.com/SidEra-Labs-HQ/sidfix/main/scripts/install.sh | sh"
+      ],
+      [
+        "Windows (PowerShell)",
+        "irm https://raw.githubusercontent.com/SidEra-Labs-HQ/sidfix/main/scripts/install.ps1 | iex"
+      ],
+      [
+        "With Rust",
+        "cargo install sidfix"
+      ]
+    ],
+    "limits": [
+      "78 entries is a start, not coverage: most errors don't have an entry yet.",
+      "Some example error text was written from memory rather than pasted from a real run.",
+      "Matching uses regular expressions, so an entry stops matching if a tool rewords its error.",
+      "Entries are in English only, and --ai answers are unreviewed guesses."
+    ],
+    "links": [
+      [
+        "GitHub repository",
+        "https://github.com/SidEra-Labs-HQ/sidfix"
+      ],
+      [
+        "Releases",
+        "https://github.com/SidEra-Labs-HQ/sidfix/releases"
+      ]
+    ],
+    "language": "Rust",
+    "license": "MIT",
+    "version": "0.1.0",
+    "keywords": "error messages, troubleshooting, command line, developer tools, offline"
   },
   {
     "id": "sidweave",
@@ -57,6 +256,60 @@
     "icon": "assets/projects/sidweave-96.png",
     "icon_2x": "assets/projects/sidweave-192.png",
     "icon_dark": "assets/projects/sidweave-dark-96.png",
-    "icon_dark_2x": "assets/projects/sidweave-dark-192.png"
+    "icon_dark_2x": "assets/projects/sidweave-dark-192.png",
+    "headline": "SidWeave: local model routing for AI agents",
+    "summary": "Local, OpenAI-compatible service that picks models to fit your hardware, routes each request, and checks AI agents' tool calls. Local-first with Ollama.",
+    "intro": [
+      "SidWeave sits between an AI agent and its models, so existing agents get better model choices and safer tool calls without being replaced.",
+      "It detects your CPU, GPU and memory, picks models that fit, routes each request by capability, speed, cost and past results, and checks tool calls before and after they run. Any OpenAI client can point at it."
+    ],
+    "features": [
+      [
+        "Hardware-aware model choice",
+        "Detects CPU, GPU, memory and inference backends, and picks models that fit."
+      ],
+      [
+        "Adaptive routing",
+        "Chooses a model for each request from its capabilities, past performance, latency, cost and your hardware."
+      ],
+      [
+        "Verified tool execution",
+        "MCP tool calls with precondition checks, postcondition verification, idempotency keys and recovery."
+      ],
+      [
+        "OpenAI-compatible API",
+        "Point an existing OpenAI client at it; an empty model name lets SidWeave route."
+      ],
+      [
+        "Local-first",
+        "Runs on your machine with Ollama. Cloud providers are optional."
+      ]
+    ],
+    "install": [
+      [
+        "Install and start",
+        "git clone https://github.com/FlashSpeedie/SidWeave.git\ncd SidWeave\npip install -e .\nsidweave init\nsidweave serve"
+      ]
+    ],
+    "limits": [
+      "Alpha release (v0.1.0): don't treat it as production-ready.",
+      "Python 3.12 or later. Windows is the main platform; Linux and macOS run in CI only.",
+      "Ollama is required for local models. Each cloud provider needs its own API key.",
+      "Benchmarks so far use a small sample of three tasks and aren't statistically significant."
+    ],
+    "links": [
+      [
+        "GitHub repository",
+        "https://github.com/FlashSpeedie/SidWeave"
+      ],
+      [
+        "Releases",
+        "https://github.com/FlashSpeedie/SidWeave/releases"
+      ]
+    ],
+    "language": "Python",
+    "license": "MIT",
+    "version": "0.1.0",
+    "keywords": "AI agents, model routing, Ollama, OpenAI-compatible, MCP"
   }
 ]

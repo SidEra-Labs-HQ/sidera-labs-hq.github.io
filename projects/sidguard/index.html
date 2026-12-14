@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SidGuard: undo for AI agents&#x27; database changes | SidEra Labs</title>
+<meta name="description" content="Open-source safety net for AI agents: database changes stay in a draft, payments and emails wait for approval, and you apply or discard the whole session.">
+<link rel="canonical" href="https://sidera-labs-hq.github.io/projects/sidguard/">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0F17" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css"><meta property="og:site_name" content="SidEra Labs">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SidGuard: undo for AI agents&#x27; database changes | SidEra Labs">
+<meta property="og:description" content="Open-source safety net for AI agents: database changes stay in a draft, payments and emails wait for approval, and you apply or discard the whole session.">
+<meta property="og:url" content="https://sidera-labs-hq.github.io/projects/sidguard/">
+<meta property="og:image" content="https://sidera-labs-hq.github.io/assets/images/og-sidera-labs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SidEra Labs mark beside the line: Engineering the Next Era of Intelligence.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SidGuard: undo for AI agents&#x27; database changes | SidEra Labs">
+<meta name="twitter:description" content="Open-source safety net for AI agents: database changes stay in a draft, payments and emails wait for approval, and you apply or discard the whole session.">
+<meta name="twitter:image" content="https://sidera-labs-hq.github.io/assets/images/og-sidera-labs.png">
+<meta name="twitter:image:alt" content="SidEra Labs mark beside the line: Engineering the Next Era of Intelligence.">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://sidera-labs-hq.github.io/projects/sidguard/#software",
+   "name": "SidGuard",
+   "url": "https://sidera-labs-hq.github.io/projects/sidguard/",
+   "description": "Open-source safety net for AI agents: database changes stay in a draft, payments and emails wait for approval, and you apply or discard the whole session.",
+   "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "Windows, macOS, Linux",
+   "softwareVersion": "0.2.0",
+   "license": "https://opensource.org/licenses/MIT",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "author": {
+    "@id": "https://sidera-labs-hq.github.io/#organization"
+   },
+   "publisher": {
+    "@id": "https://sidera-labs-hq.github.io/#organization"
+   },
+   "keywords": "AI agents, agent safety, Postgres, SQLite, database rollback, Claude Code",
+   "sameAs": [
+    "https://github.com/SidEra-Labs-HQ/sidguard",
+    "https://github.com/SidEra-Labs-HQ/sidguard/releases"
+   ],
+   "image": "https://sidera-labs-hq.github.io/assets/projects/sidguard-192.png",
+   "programmingLanguage": "Rust"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://sidera-labs-hq.github.io/projects/sidguard/#webpage",
+   "url": "https://sidera-labs-hq.github.io/projects/sidguard/",
+   "name": "SidGuard: undo for AI agents' database changes",
+   "description": "Open-source safety net for AI agents: database changes stay in a draft, payments and emails wait for approval, and you apply or discard the whole session.",
+   "inLanguage": "en",
+   "isPartOf": {
+    "@id": "https://sidera-labs-hq.github.io/#website"
+   },
+   "publisher": {
+    "@id": "https://sidera-labs-hq.github.io/#organization"
+   },
+   "mainEntity": {
+    "@id": "https://sidera-labs-hq.github.io/projects/sidguard/#software"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://sidera-labs-hq.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Projects",
+     "item": "https://sidera-labs-hq.github.io/projects/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "SidGuard",
+     "item": "https://sidera-labs-hq.github.io/projects/sidguard/"
+    }
+   ]
+  },
+  {
+   "@id": "https://sidera-labs-hq.github.io/#organization",
+   "@type": "Organization",
+   "name": "SidEra Labs",
+   "url": "https://sidera-labs-hq.github.io/"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap bar">
+<a class="brand" href="../../" aria-label="SidEra Labs, home"><img src="../../assets/brand/sidera-mark-96.png" width="40" height="40" alt=""><span>SidEra <i>Labs</i></span></a>
+<div class="bar-tools"><button class="theme-btn" type="button" aria-label="Switch colour theme" title="Switch colour theme"><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7a8.5 8.5 0 1 0 10.9 10.9z"/></svg></button><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+</div>
+<nav class="nav" id="site-nav" aria-label="Primary"><ul><li><a href="../../">Home</a></li><li><a href="../../about/">About</a></li><li><a href="../../research/">Research</a></li><li><a href="../../projects/" aria-current=page>Projects</a></li><li><a href="../../insights/">Insights</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+</div>
+</header>
+<main id="main">
+<div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../../projects/">Projects</a></li><li aria-current="page">SidGuard</li></ol></nav>
+<header class="page-head" style="border:0;padding-bottom:var(--s5)">
+<p class="label"><b>Agent Safety</b></p>
+<div class="project-name"><img class="project-icon only-light" src="../../assets/projects/sidguard-192.png" width="64" height="64" alt=""><img class="project-icon only-dark" src="../../assets/projects/sidguard-dark-192.png" width="64" height="64" alt=""><h1>SidGuard</h1></div>
+<p class="lede">Open-source safety net for AI agents: database changes stay in a draft, payments and emails wait for approval, and you apply or discard the whole session.</p>
+<div class="actions"><a class="btn" href="https://github.com/SidEra-Labs-HQ/sidguard">View SidGuard on GitHub <span class="arr" aria-hidden="true">&rarr;</span></a></div>
+</header>
+</div>
+<section class="section" style="padding-top:var(--s4)" aria-labelledby="what-sidguard">
+<div class="wrap"><div class="two"><div class="prose">
+<h2 id="what-sidguard" style="margin-top:0">What it does</h2><p>Agents delete production tables, run terraform destroy and wipe folders. Undo for files exists. Undo for what an agent does to a database mostly doesn&#x27;t, and that is where the expensive mistakes happen.</p><p>Run an agent or any script through SidGuard. Its database changes go into a draft nobody else sees, calls that change things wait for approval, your rules decide what it may do, and a spending limit stops runaway AI bills. One review screen lets you apply or discard the whole session.</p>
+<ul><li><strong>Postgres drafts.</strong> The agent connects through a local proxy that runs everything inside one open transaction on your real server. Apply commits it; discard rolls it back.</li><li><strong>SQLite drafts.</strong> The agent gets a private copy. The review shows the exact rows added, changed and deleted, with before and after values.</li><li><strong>File recording.</strong> Every file the agent touches is recorded with diffs, including .env, and discard puts it back.</li><li><strong>Outside calls held for approval.</strong> Payments, emails and webhooks that change things are held until you apply. The agent gets a normal reply.</li><li><strong>Rules and a spending limit.</strong> Allow, deny or ask for SQL, shell commands, file edits, tools and hosts. Anthropic and OpenAI calls are priced as they stream.</li><li><strong>Live dashboard and timeline.</strong> A local page shows each statement, file change, call and refusal as it happens, with Allow and Deny buttons.</li></ul>
+<h2 id="install-sidguard">Install</h2><h3>macOS and Linux</h3><pre><code>curl -fsSL https://raw.githubusercontent.com/SidEra-Labs-HQ/sidguard/main/scripts/install.sh | sh</code></pre><h3>Windows (PowerShell)</h3><pre><code>irm https://raw.githubusercontent.com/SidEra-Labs-HQ/sidguard/main/scripts/install.ps1 | iex</code></pre><h3>Run an agent</h3><pre><code>cd your-project
+sidguard init
+sidguard run -- claude</code></pre>
+<h2 id="limits-sidguard">Limits</h2><p>SidGuard is an early prototype. Be aware that:</p><ul><li>Postgres drafts end with the run: choosing to review later rolls the Postgres part back.</li><li>All of the agent&#x27;s Postgres connections share one transaction, and changed rows stay locked until you decide. Use a development database.</li><li>Postgres review shows statements and row counts, not before and after values.</li><li>Files are recorded, not held: the agent sees its own edits straight away, and commits are listed but not undone.</li><li>Spending is an estimate from the token counts providers return, at list prices.</li></ul>
+</div>
+<aside aria-labelledby="facts-sidguard"><h2 id="facts-sidguard" class="label" style="margin:0 0 var(--s3)">At a glance</h2>
+<div class="table-scroll"><table class="kv"><tbody><tr><th scope="row">Status</th><td>Prototype</td></tr><tr><th scope="row">Category</th><td>Agent Safety</td></tr><tr><th scope="row">Version</th><td>0.2.0</td></tr><tr><th scope="row">Platform</th><td>Windows, macOS, Linux</td></tr><tr><th scope="row">Language</th><td>Rust</td></tr><tr><th scope="row">License</th><td>MIT</td></tr></tbody></table></div>
+<h2 class="label" id="links-sidguard" style="margin:var(--s5) 0 var(--s3)">Links</h2><div class="prose"><ul aria-labelledby="links-sidguard"><li><a class="ext" href="https://github.com/SidEra-Labs-HQ/sidguard">GitHub repository</a></li><li><a class="ext" href="https://github.com/SidEra-Labs-HQ/sidguard/releases">Releases</a></li>
+<li><a href="../../projects/">All SidEra Labs projects</a></li></ul></div>
+</aside></div></div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="foot">
+<div>
+<a class="brand" href="../../" aria-label="SidEra Labs, home"><img src="../../assets/brand/sidera-mark-96.png" width="40" height="40" alt=""><span>SidEra <i>Labs</i></span></a>
+<p style="margin-top:1rem">An independent engineering and research initiative exploring intelligent systems, software, agents, advanced computing and robotics.</p>
+<p class="label" style="margin:0">Engineering the Next Era of Intelligence.</p>
+</div>
+<nav aria-label="Footer"><h2>Pages</h2><ul><li><a href="../../">Home</a></li><li><a href="../../about/">About</a></li><li><a href="../../research/">Research</a></li><li><a href="../../projects/">Projects</a></li><li><a href="../../insights/">Insights</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+<div><h2>Elsewhere</h2><ul>
+<li><a class="ext" href="https://github.com/SidEra-Labs-HQ">GitHub organization</a></li>
+<li><a href="../../contact/">How to reach us</a></li>
+<li><a href="../../about/#site-notes">Accessibility and site notes</a></li>
+<li><a href="../../sitemap.xml">Sitemap</a></li>
+</ul></div>
+</div>
+<div class="legal"><p>&copy; 2026 SidEra Labs</p></div>
+</div>
+</footer>
+<script src="../../js/site.js" defer></script>
+</body>
+</html>
