@@ -1,0 +1,93 @@
+---
+type: article
+path: insights/can-ai-assistants-use-small-business-websites/
+title: Can AI assistants use small-business websites?
+h1: Can AI assistants use small-business websites? We checked 100
+description: We read 100 small-business websites the way AI agents do. 10% had a problem that would stop an assistant, and 79% had buttons with no name.
+topic: Study
+reading: 6 min
+order: 0
+---
+<div class="wrap">
+<header class="article-head">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="{{root}}">Home</a></li><li><a href="{{root}}insights/">Insights</a></li><li aria-current="page">100 small-business websites</li></ol></nav>
+<h1>Can AI assistants use small-business websites? We checked 100</h1>
+<p class="lede">More people now ask an AI assistant to book a dentist or ask a plumber for a quote. We pointed SidCheck at 100 small-business websites to see how often something would stop it. Mostly nothing did, but the problems we found are cheap to fix.</p>
+<p class="label">Study &middot; 6 min read &middot; SidEra Labs</p>
+</header>
+<div class="article-grid">
+<nav class="toc" aria-label="Contents" data-spy><h2>Contents</h2><ol>
+<li><a href="#short">The short version</a></li><li><a href="#blockers">What stopped the agent</a></li><li><a href="#friction">What made it harder</a></li><li><a href="#kinds">By kind of business</a></li><li><a href="#method">How we measured</a></li><li><a href="#checking">Checking our own numbers</a></li><li><a href="#limits">What this doesn't show</a></li><li><a href="#fix">What to fix first</a></li></ol></nav>
+<div class="prose">
+<p class="note">A SidEra Labs study, run in December 2026 with <a href="{{root}}projects/sidcheck/">SidCheck</a> 0.1.1. Sites are not named.</p>
+
+<h2 id="short" style="margin-top:0">The short version</h2>
+<p>We took 100 small businesses from OpenStreetMap: dentists, vets, gyms, salons, restaurants and others, in nine cities in the United States and the United Kingdom. SidCheck could read 81 of their websites. On those 81:</p>
+<div class="table-scroll"><table class="kv"><tbody>
+<tr><th scope="row">Blocked</th><td><strong>8 sites (10%)</strong> had at least one problem that, on its own, would stop an AI assistant.</td></tr>
+<tr><th scope="row">Reachable</th><td>On <strong>56 sites (69%)</strong> an agent could reach a booking, buying or contact page by following links and buttons.</td></tr>
+<tr><th scope="row">Unnamed buttons</th><td><strong>64 sites (79%)</strong> had buttons or links with no name: just an icon.</td></tr>
+<tr><th scope="row">Median score</th><td><strong>75 out of 100</strong>.</td></tr>
+</tbody></table></div>
+<p>The other 19 sites never got as far as a test. Nine were no longer online, four had a broken security certificate, three closed the whole site to crawlers in robots.txt, and three didn't load in time. That is a finding in itself: 13 of the 100 web addresses listed on a public map led to a dead site or a security warning instead of a working site.</p>
+
+<h2 id="blockers">What stopped the agent</h2>
+<p>Only two things stopped an agent outright, and both are easy to fix.</p>
+<ul>
+<li><strong>A visible CAPTCHA on the contact form (6 sites).</strong> The &ldquo;I'm not a robot&rdquo; checkbox exists to stop automated visitors, and it does: an AI assistant can't tick it on someone's behalf, and shouldn't try. Two more sites used invisible CAPTCHAs, which don't show a puzzle and usually let agents through.</li>
+<li><strong>A booking button that leads to &ldquo;page not found&rdquo; (2 sites).</strong> In both cases the main &ldquo;Book now&rdquo; link went to a page that had been removed. That loses people as well as agents.</li>
+</ul>
+<p>No site turned SidCheck's automated browser away with bot protection, and only one site's robots.txt blocked AI assistants (as opposed to AI training crawlers, which many sites block and which don't book anything).</p>
+
+<h2 id="friction">What made it harder</h2>
+<p>Most problems don't stop an agent on their own, but they make it guess. These are also the problems screen-reader users meet, so fixing them helps both.</p>
+<div class="table-scroll"><table class="kv">
+<thead><tr><th scope="col">Problem</th><th scope="col">What it is, and how many sites</th></tr></thead>
+<tbody>
+<tr><th scope="row">No name</th><td>Buttons or links with only an icon: 64 sites (79%)</td></tr>
+<tr><th scope="row">No label</th><td>Form fields with only a grey hint, or nothing: 22 sites (27%)</td></tr>
+<tr><th scope="row">Fake buttons</th><td>Something that looks clickable but isn't a real link or button: 21 sites (26%)</td></tr>
+<tr><th scope="row">Pop-ups</th><td>A banner or pop-up covering most of the page: 13 sites (16%)</td></tr>
+<tr><th scope="row">Dead links</th><td>Links that go nowhere, like <code>href="#"</code>: 8 sites (10%)</td></tr>
+<tr><th scope="row">Sign-in</th><td>A page asking for a password with no guest option: 2 sites (2%)</td></tr>
+</tbody></table></div>
+<p>An AI agent typically reads a page as a list of things it can click or fill in, each with a name. A shopping-basket icon with no label shows up as just &ldquo;link&rdquo;. A styled box that says &ldquo;Book online&rdquo; but isn't a real button doesn't show up at all.</p>
+
+<h2 id="kinds">By kind of business</h2>
+<p>With about ten sites per kind, these numbers are too small to rank industries, so read them as a rough picture. Vets had the most blockers (2 of 8, both CAPTCHAs); florists, guest houses and restaurants had none. Clinics scored highest, with a median of 95, and vets and physiotherapists lowest, at 70.</p>
+
+<h2 id="method">How we measured</h2>
+<p>We built the list with SidCheck's list builder, which pulls businesses with a website from OpenStreetMap and drops chains, public bodies, booking platforms and social-media pages. We took ten sites for each of ten kinds of business across Austin, Boston, Denver, Portland, London, Bristol, Leeds, Manchester and Glasgow.</p>
+<p>For each site SidCheck opened the home page in a headless browser, then followed book, buy and contact links first, reading up to a few pages per site: 432 pages in all. It skipped pages robots.txt closes to crawlers, waited between pages, and never filled in or submitted anything. Its browser says what it is, and sites that turn automated browsers away would have been reported as such, not worked around.</p>
+<p>A <em>blocker</em> is a problem that on its own would stop an agent finishing the task, like a visible CAPTCHA or a booking link that leads nowhere. Everything else is a warning. The score starts at 100, loses 25 for each blocker and 5 for each warning, up to 30 for warnings.</p>
+
+<h2 id="checking">Checking our own numbers</h2>
+<p>The first run said 34 of 84 sites, about 40%, had a blocker. That would have made a better headline, and it was wrong. We opened every flagged site by hand and found SidCheck had been fooled by common patterns:</p>
+<ul>
+<li>Invisible reCAPTCHA badges, which show no puzzle, counted as blocking CAPTCHAs.</li>
+<li>Missing pages (404) were mistaken for bot protection.</li>
+<li>FAQ questions and accordion headings that mention &ldquo;book&rdquo; or &ldquo;enquiries&rdquo; were taken for broken Book buttons.</li>
+<li>A login box hidden in a closed header menu counted as a sign-in wall.</li>
+</ul>
+<p>We fixed each one in SidCheck, added a test for it, and reran all 100 sites twice more until every remaining blocker held up when checked by hand. The fixes are in SidCheck 0.1.1. If you run a tool like this, check its alarms before you believe them; we wrote about that in <a href="{{root}}insights/what-a-result-needs/">What a result needs before you believe it</a>.</p>
+
+<h2 id="limits">What this doesn't show</h2>
+<ul>
+<li>It's a sample of 100 businesses that are on OpenStreetMap with a website, in nine cities. It isn't a random sample of all small businesses, and the percentages have wide margins.</li>
+<li>SidCheck reads pages; it doesn't book anything. Some problems only show up when a real agent tries, and some agents cope with things SidCheck flags. Agents that look at screenshots can sometimes click a fake button by its position.</li>
+<li>It's a snapshot. Sites change, and so do agents.</li>
+</ul>
+
+<h2 id="fix">What to fix first</h2>
+<p>If you run a small business's website, in order of payoff:</p>
+<ol>
+<li><strong>Click your own Book and Contact buttons.</strong> Make sure each one leads somewhere that works.</li>
+<li><strong>Swap a visible CAPTCHA for an invisible one</strong> on booking and contact forms, or drop it and filter spam another way.</li>
+<li><strong>Give every icon button a name</strong> with <code>aria-label</code>, and every form field a <code>&lt;label&gt;</code>.</li>
+<li><strong>Use real <code>&lt;button&gt;</code> and <code>&lt;a href&gt;</code> elements</strong> for anything people click.</li>
+</ol>
+<div class="note"><p><strong>Check your own site.</strong> SidCheck is free and open source, and needs no AI model or API key: <code>pip install sidcheck</code>, then <code>python -m playwright install chromium</code> and <code>sidcheck yoursite.com</code>.</p></div>
+<div class="next-links"><a class="btn" href="{{root}}projects/sidcheck/">About SidCheck <span class="arr" aria-hidden="true">&rarr;</span></a><a class="btn" href="https://github.com/SidEra-Labs-HQ/sidcheck">SidCheck on GitHub</a></div>
+</div>
+</div>
+</div>
