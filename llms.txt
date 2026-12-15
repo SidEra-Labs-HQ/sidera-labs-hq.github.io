@@ -17,6 +17,7 @@
 - [SidDesk: a front desk for AI agents](https://sidera-labs-hq.github.io/projects/siddesk/): Free, open-source front desk that lets AI assistants book, ask for a quote and ask questions at a small business, with every request in one inbox.
 - [SidFix: plain-English fixes for error messages](https://sidera-labs-hq.github.io/projects/sidfix/): Open-source command-line tool that explains error messages and how to fix them, from an offline database written by people who hit them first.
 - [SidGuard: undo for AI agents' database changes](https://sidera-labs-hq.github.io/projects/sidguard/): Open-source safety net for AI agents: database changes stay in a draft, payments and emails wait for approval, and you apply or discard the whole session.
+- [SidProof: does this MCP server actually work?](https://sidera-labs-hq.github.io/projects/sidproof/): Free, open-source lab that runs MCP servers on real tasks with free local AI models, in a Docker sandbox, and publishes what happened.
 - [SidWeave: local model routing for AI agents](https://sidera-labs-hq.github.io/projects/sidweave/): Local, OpenAI-compatible service that picks models to fit your hardware, routes each request, and checks AI agents' tool calls. Local-first with Ollama.
 
 ## Elsewhere

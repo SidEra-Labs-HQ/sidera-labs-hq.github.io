@@ -74,7 +74,11 @@ for rel,p in pages.items():
         u=urlparse(l)
         if u.scheme in('http','https'):
             # The project entry deliberately links its own domain (exact site root) as an external link.
-            if u.netloc=='sidera-labs-hq.github.io' and l!=BASE: fail(f'{rel}: absolute self-link {l}')
+            # A first path segment this site doesn't have is another repository's GitHub Pages site
+            # (for example /sidproof/), so it is an external link too.
+            seg=u.path.strip('/').split('/')[0]
+            other_pages=bool(seg) and not os.path.exists(os.path.join(ROOT,seg))
+            if u.netloc=='sidera-labs-hq.github.io' and l!=BASE and not other_pages: fail(f'{rel}: absolute self-link {l}')
             continue
         if is404 and l.startswith('/'): path=l.split('#')[0].lstrip('/')
         else: path=os.path.normpath(os.path.join(here,u.path)) if u.path else rel

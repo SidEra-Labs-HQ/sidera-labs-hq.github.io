@@ -392,5 +392,82 @@
     "license": "MIT",
     "version": "1.0.0",
     "keywords": "AI agents, MCP, WebMCP, llms.txt, small business, Cloudflare Workers"
+  },
+  {
+    "id": "sidproof",
+    "category": "Agent Safety",
+    "status": "Prototype",
+    "name": "SidProof",
+    "domain": "github.com/SidEra-Labs-HQ/sidproof",
+    "url": "https://github.com/SidEra-Labs-HQ/sidproof",
+    "description": "Tests whether MCP servers actually work. It runs a server on real tasks with free local AI models, inside a locked-down Docker sandbox, and reports whether each task got done, what the tool definitions cost in tokens, and anything odd the server did, like network calls, writes outside its folder or hidden instructions.",
+    "platform": "Python and Docker, Windows, macOS, Linux",
+    "repo": "https://github.com/SidEra-Labs-HQ/sidproof",
+    "icon": "assets/projects/sidproof-96.png",
+    "icon_2x": "assets/projects/sidproof-192.png",
+    "icon_dark": "assets/projects/sidproof-dark-96.png",
+    "icon_dark_2x": "assets/projects/sidproof-dark-192.png",
+    "headline": "SidProof: does this MCP server actually work?",
+    "summary": "Free, open-source lab that runs MCP servers on real tasks with free local AI models, in a Docker sandbox, and publishes what happened.",
+    "intro": [
+      "There are tens of thousands of MCP servers that give AI assistants new tools. Registries mostly score the repository, and security scanners mostly read files. Few people publish what happens when a server is actually run, or say which servers work with small models anyone can run for free.",
+      "SidProof gives a server a suite of real tasks, hands them to one or more local models, and grades each one with plain checks: is the file there, does the answer contain the number. The server runs in a locked-down sandbox that logs every file it touches and every connection it tries. Findings are evidence for a person to review, not verdicts."
+    ],
+    "features": [
+      [
+        "Real tasks, plain checks",
+        "Each task gets a fresh server and a throwaway workspace, and is graded by deterministic checks, with no AI judge."
+      ],
+      [
+        "Locked-down sandbox",
+        "No internet by default, no Linux capabilities, a non-root user and resource limits. Every file change and connection attempt is logged."
+      ],
+      [
+        "Network allowlist",
+        "Let a server reach only the hosts it needs. HTTPS is matched by server name and never decrypted."
+      ],
+      [
+        "API keys by name",
+        "Keys come only from your environment, are passed to the server by name, and are reported if they leak and redacted from results."
+      ],
+      [
+        "Hidden-instruction scan",
+        "Looks for text aimed at the model in tool descriptions and results, and for servers whose output changes after the first few calls."
+      ],
+      [
+        "Public leaderboard",
+        "Static report pages with every task's prompt, tool calls, answer and checks, plus the raw JSON."
+      ]
+    ],
+    "install": [
+      [
+        "Install",
+        "git clone https://github.com/SidEra-Labs-HQ/sidproof\ncd sidproof\npython -m venv .venv\n.venv\\Scripts\\pip install -e \".[dev]\""
+      ],
+      [
+        "Run a suite",
+        "llama-server -m Qwen3.5-4B-Q4_K_M.gguf --jinja -c 8192 --port 8089\n.venv\\Scripts\\sidproof run suites/filesystem.toml --model qwen3.5-4b=http://127.0.0.1:8089"
+      ]
+    ],
+    "limits": [
+      "Five suites so far, each run once per model, so results are a smoke test, not a ranking.",
+      "Only HTTP and HTTPS can be allowed out of the sandbox. SSH and database ports are always refused.",
+      "A pattern match in a tool description doesn't prove a server is malicious; a person should review each finding.",
+      "With --no-sandbox the server runs directly on your computer, so only do that with servers you trust."
+    ],
+    "links": [
+      [
+        "GitHub repository",
+        "https://github.com/SidEra-Labs-HQ/sidproof"
+      ],
+      [
+        "Leaderboard",
+        "https://sidera-labs-hq.github.io/sidproof/"
+      ]
+    ],
+    "language": "Python",
+    "license": "MIT",
+    "version": "0.1.0",
+    "keywords": "MCP, Model Context Protocol, AI agents, evaluation, local models, sandbox, security"
   }
 ]
