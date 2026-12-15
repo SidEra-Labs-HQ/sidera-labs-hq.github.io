@@ -469,5 +469,82 @@
     "license": "MIT",
     "version": "0.1.0",
     "keywords": "MCP, Model Context Protocol, AI agents, evaluation, local models, sandbox, security"
+  },
+  {
+    "id": "sidglide",
+    "category": "Computer Use",
+    "status": "Prototype",
+    "name": "SidGlide",
+    "domain": "github.com/SidEra-Labs-HQ/sidglide",
+    "url": "https://github.com/SidEra-Labs-HQ/sidglide",
+    "description": "Tell your computer what to do, and watch it happen. SidGlide looks at the screen, decides what to click and type, and does it while you watch, using free NVIDIA Nemotron models or a vision model on your own computer. You can stop it, take over or redirect it at any time, and it asks before anything that sends, buys, pays or deletes.",
+    "platform": "Python, Windows (primary), macOS, Linux",
+    "repo": "https://github.com/SidEra-Labs-HQ/sidglide",
+    "icon": "assets/projects/sidglide-96.png",
+    "icon_2x": "assets/projects/sidglide-192.png",
+    "icon_dark": "assets/projects/sidglide-dark-96.png",
+    "icon_dark_2x": "assets/projects/sidglide-dark-192.png",
+    "headline": "SidGlide: tell your computer what to do",
+    "summary": "Free, open-source agent that clicks and types for you on screen, using NVIDIA Nemotron or a local model, with you in control.",
+    "intro": [
+      "Computer-use agents look at the screen and use the mouse and keyboard the way a person does, so they can work in apps that have no API. The best-known ones are tied to one company's app and paid plans.",
+      "SidGlide is an independent, open-source take on the idea. You type a task in plain words, and it takes a screenshot, asks a vision model what to do next, and does it, step by step. It runs on NVIDIA's free Nemotron models or on a model on your own computer, and it switches to the local model if NVIDIA's API fails."
+    ],
+    "features": [
+      [
+        "You stay in charge",
+        "Press Escape twice to stop it from any window, move the mouse to take over, or type a line to redirect it mid-task."
+      ],
+      [
+        "Asks before risky steps",
+        "Sending, posting, buying, paying, deleting and destructive commands wait for your yes."
+      ],
+      [
+        "Won't type secrets",
+        "It refuses to type anything that looks like an API key, access token, private key or card number."
+      ],
+      [
+        "Fast by design",
+        "One shrunk screenshot per step, several actions per model call, and it waits for the screen to settle instead of a fixed delay."
+      ],
+      [
+        "Free models",
+        "NVIDIA Nemotron through NVIDIA's free API, or any OpenAI-compatible local server, with automatic fallback between them."
+      ],
+      [
+        "Private by default",
+        "Screenshots are never saved unless you ask, and logs are text only."
+      ]
+    ],
+    "install": [
+      [
+        "Install",
+        "git clone https://github.com/SidEra-Labs-HQ/sidglide\ncd sidglide\npip install -e ."
+      ],
+      [
+        "Try it safely",
+        "sidglide check\nsidglide run --dry-run \"open the calculator and work out 17 x 23\""
+      ]
+    ],
+    "limits": [
+      "It sees one screenshot per step rather than live video, and only your main screen.",
+      "No voice input yet: you type the task.",
+      "Escape-to-stop and mouse takeover only work on Windows so far.",
+      "It can misclick, and the safety rules catch common risky steps but not every one. Each screenshot is sent to the model you choose."
+    ],
+    "links": [
+      [
+        "GitHub repository",
+        "https://github.com/SidEra-Labs-HQ/sidglide"
+      ],
+      [
+        "How it compares with OpenAI Skydive",
+        "https://github.com/SidEra-Labs-HQ/sidglide/blob/main/docs/analysis.md"
+      ]
+    ],
+    "language": "Python",
+    "license": "MIT",
+    "version": "0.1.0",
+    "keywords": "AI agents, computer use, NVIDIA Nemotron, local models, desktop automation"
   }
 ]
