@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 rm -rf _site && mkdir _site
-cp -r index.html 404.html about research projects insights contact css js assets _site/
+cp -r index.html 404.html about research projects insights contribute contact css js assets _site/
 cp robots.txt sitemap.xml llms.txt manifest.webmanifest favicon.svg favicon.ico apple-touch-icon.png .nojekyll _site/
 # Not needed by any page: the preserved original and two unused 1024 px logo derivatives stay in the repository only.
 rm -rf _site/assets/brand/original
@@ -18,7 +18,7 @@ done
 if find _site \( -name '*.py' -o -name '*.sh' -o -name '*.md' -o -name '.env*' -o -name '*.pyc' -o -name '*.zip' -o -name '*.log' -o -name '*.tmp' -o -name '*~' \) | grep -q .; then
   echo "FORBIDDEN file types in _site:"; find _site \( -name '*.py' -o -name '*.sh' -o -name '*.md' -o -name '.env*' -o -name '*.pyc' -o -name '*.zip' -o -name '*.log' -o -name '*.tmp' -o -name '*~' \); bad=1
 fi
-for p in index.html 404.html about/index.html research/index.html projects/index.html insights/index.html contact/index.html \
+for p in index.html 404.html about/index.html research/index.html projects/index.html insights/index.html contribute/index.html contact/index.html \
          css/site.css js/site.js sitemap.xml robots.txt manifest.webmanifest favicon.svg favicon.ico .nojekyll \
          assets/images/og-sidera-labs.png assets/brand/sidera-mark-512.png; do
   [ -e "_site/$p" ] || { echo "MISSING in _site: $p"; bad=1; }
