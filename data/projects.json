@@ -219,7 +219,7 @@
       ],
       [
         "With Rust",
-        "cargo install sidfix"
+        "cargo install --git https://github.com/SidEra-Labs-HQ/sidfix"
       ]
     ],
     "limits": [
