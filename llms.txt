@@ -6,6 +6,7 @@
 - [SidEra Labs: Engineering the Next Era of Intelligence](https://sidera-labs-hq.github.io/): SidEra Labs is an independent engineering and research initiative exploring AI, software engineering, agent systems, advanced computing and robotics.
 - [About](https://sidera-labs-hq.github.io/about/): Who SidEra Labs is, what it believes about engineering and research, how it works, and the limits of what this website claims.
 - [Contact](https://sidera-labs-hq.github.io/contact/): How to reach SidEra Labs. The public GitHub organization is the one verified contact route; no email address or form is published.
+- [Contribute](https://sidera-labs-hq.github.io/contribute/): Every SidEra Labs project is free and open source. Find a starter issue, fix a bug, add a feature or report a problem, and help build tools people use.
 - [Insights](https://sidera-labs-hq.github.io/insights/): Engineering essays from SidEra Labs on agent loops, experimental discipline and hardware-software interfaces, written with cited sources.
 - [Projects](https://sidera-labs-hq.github.io/projects/): Verified public SidEra Labs projects and the standard a project must meet to be listed, including status labels and required evidence.
 - [Research Areas](https://sidera-labs-hq.github.io/research/): Six areas SidEra Labs is exploring: intelligent systems, software infrastructure, agent systems, advanced computing, robotics and applied experimental research.

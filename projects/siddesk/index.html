@@ -124,7 +124,7 @@
 <a class="brand" href="../../" aria-label="SidEra Labs, home"><img src="../../assets/brand/sidera-mark-96.png" width="40" height="40" alt=""><span>SidEra <i>Labs</i></span></a>
 <div class="bar-tools"><button class="theme-btn" type="button" aria-label="Switch colour theme" title="Switch colour theme"><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.3M19.2 12h2.3M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7a8.5 8.5 0 1 0 10.9 10.9z"/></svg></button><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars" aria-hidden="true"></span>Menu</button>
 </div>
-<nav class="nav" id="site-nav" aria-label="Primary"><ul><li><a href="../../">Home</a></li><li><a href="../../about/">About</a></li><li><a href="../../research/">Research</a></li><li><a href="../../projects/" aria-current=page>Projects</a></li><li><a href="../../insights/">Insights</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+<nav class="nav" id="site-nav" aria-label="Primary"><ul><li><a href="../../">Home</a></li><li><a href="../../about/">About</a></li><li><a href="../../research/">Research</a></li><li><a href="../../projects/" aria-current=page>Projects</a></li><li><a href="../../insights/">Insights</a></li><li><a href="../../contribute/">Contribute</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
 </div>
 </header>
 <main id="main">
@@ -153,6 +153,12 @@ npm run db:migrate:remote
 npx wrangler secret put HASH_SALT
 npm run deploy</code></pre>
 <h2 id="limits-siddesk">Limits</h2><p>SidDesk is an early prototype. Be aware that:</p><ul><li>WebMCP is still in a Chrome origin trial, so until it ships widely the agent page and llms.txt do most of the work.</li><li>The rule-based website reader is best effort. AI does better on messy sites, and either way the owner checks the result.</li><li>Assistants can only send requests. Nothing is booked or paid for until the owner replies.</li><li>On Cloudflare&#x27;s free plan each request gets 10 ms of CPU, so very large sites may be read only in part.</li></ul>
+<h2 id="help-siddesk">Help build SidDesk</h2>
+<p>SidDesk is free and open source under the MIT licence, and contributions are welcome: bug reports, fixes, features, tests and docs. Any of the limits above is fair game. These issues are a good place to start:</p>
+<ul><li><a class="ext" href="https://github.com/SidEra-Labs-HQ/siddesk/issues/4">Translate the owner screens into another language</a> <span class="label">Good first issue</span></li><li><a class="ext" href="https://github.com/SidEra-Labs-HQ/siddesk/issues/5">Offer real availability from a calendar</a> <span class="label">Help wanted</span></li>
+<li><a class="ext" href="https://github.com/SidEra-Labs-HQ/siddesk/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22">All good first issues for SidDesk</a></li>
+<li><a class="ext" href="https://github.com/SidEra-Labs-HQ/siddesk/issues/new/choose">Report a bug or suggest a feature</a></li></ul>
+<p>Read the <a class="ext" href="https://github.com/SidEra-Labs-HQ/.github/blob/main/CONTRIBUTING.md">contributing guide</a> before your first pull request, or see <a href="../../contribute/">how to contribute</a> to any SidEra Labs project.</p>
 </div>
 <aside aria-labelledby="facts-siddesk"><h2 id="facts-siddesk" class="label" style="margin:0 0 var(--s3)">At a glance</h2>
 <div class="table-scroll"><table class="kv"><tbody><tr><th scope="row">Status</th><td>Prototype</td></tr><tr><th scope="row">Category</th><td>Agent Readiness</td></tr><tr><th scope="row">Version</th><td>1.0.0</td></tr><tr><th scope="row">Platform</th><td>Web (Cloudflare Workers)</td></tr><tr><th scope="row">Language</th><td>TypeScript</td></tr><tr><th scope="row">License</th><td>MIT</td></tr></tbody></table></div>
@@ -169,7 +175,7 @@ npm run deploy</code></pre>
 <p style="margin-top:1rem">An independent engineering and research initiative exploring intelligent systems, software, agents, advanced computing and robotics.</p>
 <p class="label" style="margin:0">Engineering the Next Era of Intelligence.</p>
 </div>
-<nav aria-label="Footer"><h2>Pages</h2><ul><li><a href="../../">Home</a></li><li><a href="../../about/">About</a></li><li><a href="../../research/">Research</a></li><li><a href="../../projects/">Projects</a></li><li><a href="../../insights/">Insights</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+<nav aria-label="Footer"><h2>Pages</h2><ul><li><a href="../../">Home</a></li><li><a href="../../about/">About</a></li><li><a href="../../research/">Research</a></li><li><a href="../../projects/">Projects</a></li><li><a href="../../insights/">Insights</a></li><li><a href="../../contribute/">Contribute</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
 <div><h2>Elsewhere</h2><ul>
 <li><a class="ext" href="https://github.com/SidEra-Labs-HQ">GitHub organization</a></li>
 <li><a href="../../contact/">How to reach us</a></li>

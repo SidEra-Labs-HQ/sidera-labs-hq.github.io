@@ -1,0 +1,137 @@
+[
+  {
+    "repo": "https://github.com/SidEra-Labs-HQ/sidglide",
+    "title": "Escape-to-stop and mouse takeover on macOS and Linux",
+    "labels": [
+      "help wanted",
+      "enhancement"
+    ],
+    "url": "https://github.com/SidEra-Labs-HQ/sidglide/issues/1"
+  },
+  {
+    "repo": "https://github.com/SidEra-Labs-HQ/sidglide",
+    "title": "Support screens other than the main one",
+    "labels": [
+      "help wanted",
+      "enhancement"
+    ],
+    "url": "https://github.com/SidEra-Labs-HQ/sidglide/issues/2"
+  },
+  {
+    "repo": "https://github.com/SidEra-Labs-HQ/sidglide",
+    "title": "Document which models work well, using a small set of test tasks",
+    "labels": [
+      "good first issue",
+      "documentation"
+    ],
+    "url": "https://github.com/SidEra-Labs-HQ/sidglide/issues/3"
+  },
+  {
+    "repo": "https://github.com/SidEra-Labs-HQ/sidproof",
+    "title": "GitHub Action so MCP server authors can catch regressions in CI",
+    "labels": [
+      "help wanted",
+      "enhancement"
+    ],
+    "url": "https://github.com/SidEra-Labs-HQ/sidproof/issues/1"
+  },
+  {
+    "repo": "https://github.com/SidEra-Labs-HQ/sidproof",
+    "title": "Add a suite for another popular MCP server",
+    "labels": [
+      "good first issue",
+      "enhancement"
+    ],
+    "url": "https://github.com/SidEra-Labs-HQ/sidproof/issues/2"
+  },
+  {
+    "repo": "https://github.com/SidEra-Labs-HQ/siddesk",
+    "title": "Translate the owner screens into another language",
+    "labels": [
+      "good first issue",
+      "enhancement"
+    ],
+    "url": "https://github.com/SidEra-Labs-HQ/siddesk/issues/4"
+  },
+  {
+    "repo": "https://github.com/SidEra-Labs-HQ/siddesk",
+    "title": "Offer real availability from a calendar",
+    "labels": [
+      "help wanted",
+      "enhancement"
+    ],
+    "url": "https://github.com/SidEra-Labs-HQ/siddesk/issues/5"
+  },
+  {
+    "repo": "https://github.com/SidEra-Labs-HQ/sidcheck",
+    "title": "Reach booking flows inside script-only widgets",
+    "labels": [
+      "help wanted",
+      "enhancement"
+    ],
+    "url": "https://github.com/SidEra-Labs-HQ/sidcheck/issues/1"
+  },
+  {
+    "repo": "https://github.com/SidEra-Labs-HQ/sidcheck",
+    "title": "Link each finding to the guideline it comes from",
+    "labels": [
+      "good first issue",
+      "enhancement"
+    ],
+    "url": "https://github.com/SidEra-Labs-HQ/sidcheck/issues/2"
+  },
+  {
+    "repo": "https://github.com/SidEra-Labs-HQ/sidfix",
+    "title": "Add entries for errors you've hit",
+    "labels": [
+      "good first issue",
+      "documentation"
+    ],
+    "url": "https://github.com/SidEra-Labs-HQ/sidfix/issues/1"
+  },
+  {
+    "repo": "https://github.com/SidEra-Labs-HQ/sidfix",
+    "title": "Replace example error text that was written from memory",
+    "labels": [
+      "good first issue",
+      "bug"
+    ],
+    "url": "https://github.com/SidEra-Labs-HQ/sidfix/issues/2"
+  },
+  {
+    "repo": "https://github.com/SidEra-Labs-HQ/sidguard",
+    "title": "Support TLS connections to Postgres",
+    "labels": [
+      "help wanted",
+      "enhancement"
+    ],
+    "url": "https://github.com/SidEra-Labs-HQ/sidguard/issues/1"
+  },
+  {
+    "repo": "https://github.com/SidEra-Labs-HQ/sidguard",
+    "title": "Show before and after values in the Postgres review",
+    "labels": [
+      "help wanted",
+      "enhancement"
+    ],
+    "url": "https://github.com/SidEra-Labs-HQ/sidguard/issues/2"
+  },
+  {
+    "repo": "https://github.com/FlashSpeedie/SidWeave",
+    "title": "Check SidWeave on Linux and macOS and fix what breaks",
+    "labels": [
+      "help wanted",
+      "bug"
+    ],
+    "url": "https://github.com/FlashSpeedie/SidWeave/issues/1"
+  },
+  {
+    "repo": "https://github.com/FlashSpeedie/SidWeave",
+    "title": "Hide NVIDIA NIM models that return 404",
+    "labels": [
+      "good first issue",
+      "bug"
+    ],
+    "url": "https://github.com/FlashSpeedie/SidWeave/issues/2"
+  }
+]

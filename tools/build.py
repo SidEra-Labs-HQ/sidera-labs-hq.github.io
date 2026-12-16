@@ -22,7 +22,8 @@ BUILD_DATE = os.environ.get('SIDERA_BUILD_DATE', date.today().isoformat())
 YEAR = int(BUILD_DATE[:4])
 
 NAV = [('Home', ''), ('About', 'about/'), ('Research', 'research/'),
-       ('Projects', 'projects/'), ('Insights', 'insights/'), ('Contact', 'contact/')]
+       ('Projects', 'projects/'), ('Insights', 'insights/'), ('Contribute', 'contribute/'), ('Contact', 'contact/')]
+CONTRIBUTING = 'https://github.com/SidEra-Labs-HQ/.github/blob/main/CONTRIBUTING.md'
 
 AREAS = [
     dict(n=1, slug='ai-intelligent-systems', title='Artificial Intelligence and Intelligent Systems',
@@ -130,6 +131,39 @@ def projects_block(root, compact=False):
     out.append('</div>')
     return '\n'.join(out)
 
+def load_issues():
+    p = os.path.join(ROOT, 'data', 'starter_issues.json')
+    return json.load(open(p, encoding='utf-8')) if os.path.exists(p) else []
+
+def issue_filter(repo, label):
+    return f"{repo}/issues?q=is%3Aissue+is%3Aopen+label%3A%22{label.replace(' ', '+')}%22"
+
+def issue_items(repo):
+    """Starter issues filed for one repository, as list items."""
+    out = []
+    for x in load_issues():
+        if x['repo'] != repo: continue
+        tag = 'Good first issue' if 'good first issue' in x['labels'] else 'Help wanted' if 'help wanted' in x['labels'] else ''
+        out.append(f'<li><a class="ext" href="{esc(x["url"])}">{esc(x["title"])}</a>'
+                   + (f' <span class="label">{tag}</span>' if tag else '') + '</li>')
+    return ''.join(out)
+
+def contribute_block(root):
+    """One panel per project: its starter issues and where to find more."""
+    out = ['<div class="project-grid">']
+    for it in load_projects():
+        i, repo = esc(it['id']), it['repo']
+        items = issue_items(repo)
+        out.append(f'''<article class="project" aria-labelledby="help-{i}">
+<div class="project-top"><p class="label">{esc(it.get('language', ''))}</p><p class="project-status">{esc(it.get('license', 'MIT'))} licence</p></div>
+<div class="project-name"><h3 id="help-{i}"><a href="{root}projects/{i}/#help-{i}">{esc(it['name'])}</a></h3></div>
+<p class="project-desc">{esc(it['description'])}</p>
+{f'<ul class="issue-list">{items}</ul>' if items else ''}
+<p class="more-link"><a class="ext" href="{esc(issue_filter(repo, 'good first issue'))}">Good first issues<span class="sr"> in {esc(it['name'])}</span></a> &middot; <a class="ext" href="{esc(issue_filter(repo, 'help wanted'))}">Help wanted<span class="sr"> in {esc(it['name'])}</span></a> &middot; <a class="ext" href="{esc(repo)}/issues">All issues<span class="sr"> in {esc(it['name'])}</span></a></p>
+</article>''')
+    out.append('</div>')
+    return '\n'.join(out)
+
 def project_meta(it):
     """Front matter for a generated project page, with SoftwareApplication structured data."""
     url = BASE + f"projects/{it['id']}/"
@@ -179,6 +213,12 @@ def project_body(it):
 <ul>{feats}</ul>
 <h2 id="install-{i}">Install</h2>{inst}
 <h2 id="limits-{i}">Limits</h2><p>{name} is an early {esc(it['status'].lower())}. Be aware that:</p><ul>{lims}</ul>
+<h2 id="help-{i}">Help build {name}</h2>
+<p>{name} is free and open source under the {esc(it.get('license', 'MIT'))} licence, and contributions are welcome: bug reports, fixes, features, tests and docs. Any of the limits above is fair game. These issues are a good place to start:</p>
+<ul>{issue_items(it['repo'])}
+<li><a class="ext" href="{esc(issue_filter(it['repo'], 'good first issue'))}">All good first issues for {name}</a></li>
+<li><a class="ext" href="{esc(it['repo'])}/issues/new/choose">Report a bug or suggest a feature</a></li></ul>
+<p>Read the <a class="ext" href="{CONTRIBUTING}">contributing guide</a> before your first pull request, or see <a href="{{{{root}}}}contribute/">how to contribute</a> to any SidEra Labs project.</p>
 </div>
 <aside aria-labelledby="facts-{i}"><h2 id="facts-{i}" class="label" style="margin:0 0 var(--s3)">At a glance</h2>
 <div class="table-scroll"><table class="kv"><tbody>{facts}</tbody></table></div>
@@ -332,7 +372,8 @@ def render(rel=None, meta=None, body=None):
     arts = sorted([m for m in arts if m.get('type') == 'article'], key=lambda m: int(m.get('order', 99)))
     ph = {'{{root}}': root_disp, '{{orbit}}': orbit(root_disp), '{{legend}}': legend(root_disp),
           '{{areas_index}}': areas_index(root_disp), '{{projects}}': projects_block(root_disp),
-          '{{posts}}': posts_list(root_disp, arts), '{{year}}': str(YEAR), '{{github}}': GITHUB_ORG}
+          '{{posts}}': posts_list(root_disp, arts), '{{year}}': str(YEAR), '{{github}}': GITHUB_ORG,
+          '{{contribute}}': contribute_block(root_disp), '{{contributing}}': CONTRIBUTING}
     for k, v in ph.items(): body = body.replace(k, v)
     crumbs = [('Home', BASE)]
     if path:

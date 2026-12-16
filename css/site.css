@@ -299,6 +299,9 @@ figure.diagram figcaption{margin:1.25rem -1.25rem 0;background:var(--card)}
 .project-meta{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s6);margin:0;padding-top:var(--s3);border-top:1px solid var(--line)}
 .project-meta dt{font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 .2rem}
 .project-meta dd{margin:0}
+.issue-list{margin:0 0 var(--s4);padding:var(--s3) 0 0 1.1em;border-top:1px solid var(--line)}
+.issue-list li{margin:0 0 .5rem}
+.issue-list .label,.prose li .label{margin-left:.35rem;font-size:.68rem;white-space:nowrap}
 
 /* Theme switch */
 .bar-tools{display:flex;align-items:center;gap:.5rem;order:3}
