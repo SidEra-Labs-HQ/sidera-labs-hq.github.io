@@ -45,60 +45,6 @@
     "url": "https://github.com/SidEra-Labs-HQ/sidproof/issues/2"
   },
   {
-    "repo": "https://github.com/SidEra-Labs-HQ/siddesk",
-    "title": "Translate the owner screens into another language",
-    "labels": [
-      "good first issue",
-      "enhancement"
-    ],
-    "url": "https://github.com/SidEra-Labs-HQ/siddesk/issues/4"
-  },
-  {
-    "repo": "https://github.com/SidEra-Labs-HQ/siddesk",
-    "title": "Offer real availability from a calendar",
-    "labels": [
-      "help wanted",
-      "enhancement"
-    ],
-    "url": "https://github.com/SidEra-Labs-HQ/siddesk/issues/5"
-  },
-  {
-    "repo": "https://github.com/SidEra-Labs-HQ/sidcheck",
-    "title": "Reach booking flows inside script-only widgets",
-    "labels": [
-      "help wanted",
-      "enhancement"
-    ],
-    "url": "https://github.com/SidEra-Labs-HQ/sidcheck/issues/1"
-  },
-  {
-    "repo": "https://github.com/SidEra-Labs-HQ/sidcheck",
-    "title": "Link each finding to the guideline it comes from",
-    "labels": [
-      "good first issue",
-      "enhancement"
-    ],
-    "url": "https://github.com/SidEra-Labs-HQ/sidcheck/issues/2"
-  },
-  {
-    "repo": "https://github.com/SidEra-Labs-HQ/sidfix",
-    "title": "Add entries for errors you've hit",
-    "labels": [
-      "good first issue",
-      "documentation"
-    ],
-    "url": "https://github.com/SidEra-Labs-HQ/sidfix/issues/1"
-  },
-  {
-    "repo": "https://github.com/SidEra-Labs-HQ/sidfix",
-    "title": "Replace example error text that was written from memory",
-    "labels": [
-      "good first issue",
-      "bug"
-    ],
-    "url": "https://github.com/SidEra-Labs-HQ/sidfix/issues/2"
-  },
-  {
     "repo": "https://github.com/SidEra-Labs-HQ/sidguard",
     "title": "Support TLS connections to Postgres",
     "labels": [
