@@ -16,6 +16,7 @@
 - [Where software meets hardware: writing interface contracts](https://sidera-labs-hq.github.io/insights/where-software-meets-hardware/): Units, coordinate frames, timing, safe states and replayable logs: a practical checklist for the interface between software and physical systems.
 - [SidGlide: tell your computer what to do](https://sidera-labs-hq.github.io/projects/sidglide/): Free, open-source agent that clicks and types for you on screen, using NVIDIA Nemotron, Gemini or a local model, with you in control.
 - [SidGuard: undo for AI agents' database changes](https://sidera-labs-hq.github.io/projects/sidguard/): Open-source safety net for AI agents: database changes stay in a draft, payments and emails wait for approval, and you apply or discard the whole session.
+- [SidPilot: an AI assistant at the top of your screen](https://sidera-labs-hq.github.io/projects/sidpilot/): Free, open-source desktop assistant with push-to-talk, everyday commands and a screen agent, on local models, NVIDIA Nemotron or Gemini.
 - [SidProof: does this MCP server actually work?](https://sidera-labs-hq.github.io/projects/sidproof/): Free, open-source lab that runs MCP servers on real tasks with free local AI models, in a Docker sandbox, and publishes what happened.
 - [SidWeave: local model routing for AI agents](https://sidera-labs-hq.github.io/projects/sidweave/): Local, OpenAI-compatible service that picks models to fit your hardware, routes each request, and checks AI agents' tool calls. Local-first with Ollama.
 

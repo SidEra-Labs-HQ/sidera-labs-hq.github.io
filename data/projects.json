@@ -1,5 +1,82 @@
 [
   {
+    "id": "sidpilot",
+    "category": "Computer Use",
+    "status": "Prototype",
+    "name": "SidPilot",
+    "domain": "github.com/SidEra-Labs-HQ/sidpilot",
+    "url": "https://github.com/SidEra-Labs-HQ/sidpilot",
+    "description": "An AI assistant that lives in a small notch at the top of your screen. Hold Ctrl+Alt and talk, or type, and SidPilot sets timers, keeps lists and reminders, controls music, opens apps and sites, and, when a task needs the screen, clicks and types for you while you watch. It runs on local models, NVIDIA Nemotron or Gemini, and asks before clicks and typing.",
+    "platform": "Electron, Windows (primary), macOS, Linux",
+    "repo": "https://github.com/SidEra-Labs-HQ/sidpilot",
+    "icon": "assets/projects/sidpilot-96.png",
+    "icon_2x": "assets/projects/sidpilot-192.png",
+    "icon_dark": "assets/projects/sidpilot-dark-96.png",
+    "icon_dark_2x": "assets/projects/sidpilot-dark-192.png",
+    "headline": "SidPilot: an AI assistant at the top of your screen",
+    "summary": "Free, open-source desktop assistant with push-to-talk, everyday commands and a screen agent, on local models, NVIDIA Nemotron or Gemini.",
+    "intro": [
+      "Most voice assistants can set a timer but can't use your apps, and most computer-use agents can use apps but are slow for small things. SidPilot does both from one place: a black notch at the top centre of the screen.",
+      "Everyday requests such as timers, lists, reminders, music, volume, opening apps or searching a store are answered right away by rules and a small local model, without looking at the screen. Anything that needs the screen goes to a vision model that clicks, scrolls and types, asking before it acts. SidPilot is a SidEra Labs fork of Opensky by Saad Kamal and the Opensky contributors (MIT), who wrote most of the app and its desktop drivers."
+    ],
+    "features": [
+      [
+        "Push-to-talk",
+        "Hold Ctrl+Alt and talk. Speech can be recognised entirely on your computer, by Windows' own recognizer, Whisper or NVIDIA's open Parakeet model."
+      ],
+      [
+        "Instant everyday commands",
+        "Timers, reminders, lists, music, volume and window controls answer in the notch without a model call or a screenshot."
+      ],
+      [
+        "Uses any app",
+        "For tasks that need the screen, a vision model points, clicks, scrolls and types, step by step."
+      ],
+      [
+        "You stay in charge",
+        "It asks before clicks and typing unless you change that. Escape or Stop in the tray ends a task, and moving the mouse pauses it."
+      ],
+      [
+        "Local-only mode",
+        "Set one switch and it never uses a cloud model or key: speech, everyday commands and screen steps all run on your computer."
+      ],
+      [
+        "Won't type secrets",
+        "It refuses to type anything that looks like an API key, private key or card number."
+      ]
+    ],
+    "install": [
+      [
+        "Install",
+        "git clone https://github.com/SidEra-Labs-HQ/sidpilot.git\ncd sidpilot\nnode scripts/check-lockfile.js\nnpm ci --ignore-scripts\nnpm start"
+      ],
+      [
+        "Open it",
+        "Press Ctrl+Space or click the S at the top of the screen, then type a request. Hold Ctrl+Alt to talk."
+      ]
+    ],
+    "limits": [
+      "The notch, push-to-talk and Start-menu app search are Windows only so far. macOS and Linux use the original Opensky bar.",
+      "No installers yet: build it from source with Node.js.",
+      "Vision models misread screens and miss small targets. Keep reviews on and watch it.",
+      "Local vision models are slow on a CPU: a screen step can take 30 seconds or more without a GPU."
+    ],
+    "links": [
+      [
+        "GitHub repository",
+        "https://github.com/SidEra-Labs-HQ/sidpilot"
+      ],
+      [
+        "Opensky, the project it is based on",
+        "https://github.com/saadkamal/opensky"
+      ]
+    ],
+    "language": "JavaScript",
+    "license": "MIT",
+    "version": "0.8.0",
+    "keywords": "AI assistant, computer use, voice assistant, push-to-talk, local models, NVIDIA Nemotron, Gemini, desktop automation"
+  },
+  {
     "id": "sidguard",
     "category": "Agent Safety",
     "status": "Prototype",
