@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SidGlide: tell your computer what to do | SidEra Labs</title>
-<meta name="description" content="Free, open-source agent that clicks and types for you on screen, using NVIDIA Nemotron or a local model, with you in control.">
+<meta name="description" content="Free, open-source agent that clicks and types for you on screen, using NVIDIA Nemotron, Gemini or a local model, with you in control.">
 <link rel="canonical" href="https://sidera-labs-hq.github.io/projects/sidglide/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="color-scheme" content="light dark">
@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="../../css/site.css"><meta property="og:site_name" content="SidEra Labs">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SidGlide: tell your computer what to do | SidEra Labs">
-<meta property="og:description" content="Free, open-source agent that clicks and types for you on screen, using NVIDIA Nemotron or a local model, with you in control.">
+<meta property="og:description" content="Free, open-source agent that clicks and types for you on screen, using NVIDIA Nemotron, Gemini or a local model, with you in control.">
 <meta property="og:url" content="https://sidera-labs-hq.github.io/projects/sidglide/">
 <meta property="og:image" content="https://sidera-labs-hq.github.io/assets/images/og-sidera-labs.png">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SidGlide: tell your computer what to do | SidEra Labs">
-<meta name="twitter:description" content="Free, open-source agent that clicks and types for you on screen, using NVIDIA Nemotron or a local model, with you in control.">
+<meta name="twitter:description" content="Free, open-source agent that clicks and types for you on screen, using NVIDIA Nemotron, Gemini or a local model, with you in control.">
 <meta name="twitter:image" content="https://sidera-labs-hq.github.io/assets/images/og-sidera-labs.png">
 <meta name="twitter:image:alt" content="SidEra Labs mark beside the line: Engineering the Next Era of Intelligence.">
 <script type="application/ld+json">
@@ -41,7 +41,7 @@
    "@id": "https://sidera-labs-hq.github.io/projects/sidglide/#software",
    "name": "SidGlide",
    "url": "https://sidera-labs-hq.github.io/projects/sidglide/",
-   "description": "Free, open-source agent that clicks and types for you on screen, using NVIDIA Nemotron or a local model, with you in control.",
+   "description": "Free, open-source agent that clicks and types for you on screen, using NVIDIA Nemotron, Gemini or a local model, with you in control.",
    "applicationCategory": "DeveloperApplication",
    "operatingSystem": "Python, Windows (primary), macOS, Linux",
    "softwareVersion": "0.1.0",
@@ -58,7 +58,7 @@
    "publisher": {
     "@id": "https://sidera-labs-hq.github.io/#organization"
    },
-   "keywords": "AI agents, computer use, NVIDIA Nemotron, local models, desktop automation",
+   "keywords": "AI agents, computer use, NVIDIA Nemotron, Gemini, local models, desktop automation",
    "sameAs": [
     "https://github.com/SidEra-Labs-HQ/sidglide",
     "https://github.com/SidEra-Labs-HQ/sidglide/blob/main/docs/analysis.md"
@@ -71,7 +71,7 @@
    "@id": "https://sidera-labs-hq.github.io/projects/sidglide/#webpage",
    "url": "https://sidera-labs-hq.github.io/projects/sidglide/",
    "name": "SidGlide: tell your computer what to do",
-   "description": "Free, open-source agent that clicks and types for you on screen, using NVIDIA Nemotron or a local model, with you in control.",
+   "description": "Free, open-source agent that clicks and types for you on screen, using NVIDIA Nemotron, Gemini or a local model, with you in control.",
    "inLanguage": "en",
    "isPartOf": {
     "@id": "https://sidera-labs-hq.github.io/#website"
@@ -132,14 +132,14 @@
 <header class="page-head" style="border:0;padding-bottom:var(--s5)">
 <p class="label"><b>Computer Use</b></p>
 <div class="project-name"><img class="project-icon only-light" src="../../assets/projects/sidglide-192.png" width="64" height="64" alt=""><img class="project-icon only-dark" src="../../assets/projects/sidglide-dark-192.png" width="64" height="64" alt=""><h1>SidGlide</h1></div>
-<p class="lede">Free, open-source agent that clicks and types for you on screen, using NVIDIA Nemotron or a local model, with you in control.</p>
+<p class="lede">Free, open-source agent that clicks and types for you on screen, using NVIDIA Nemotron, Gemini or a local model, with you in control.</p>
 <div class="actions"><a class="btn" href="https://github.com/SidEra-Labs-HQ/sidglide">View SidGlide on GitHub <span class="arr" aria-hidden="true">&rarr;</span></a></div>
 </header>
 </div>
 <section class="section" style="padding-top:var(--s4)" aria-labelledby="what-sidglide">
 <div class="wrap"><div class="two"><div class="prose">
-<h2 id="what-sidglide" style="margin-top:0">What it does</h2><p>Computer-use agents look at the screen and use the mouse and keyboard the way a person does, so they can work in apps that have no API. The best-known ones are tied to one company&#x27;s app and paid plans.</p><p>SidGlide is an independent, open-source take on the idea. You type a task in plain words, and it takes a screenshot, asks a vision model what to do next, and does it, step by step. It runs on NVIDIA&#x27;s free Nemotron models or on a model on your own computer, and it switches to the local model if NVIDIA&#x27;s API fails.</p>
-<ul><li><strong>You stay in charge.</strong> Press Escape twice to stop it from any window, move the mouse to take over, or type a line to redirect it mid-task.</li><li><strong>Asks before risky steps.</strong> Sending, posting, buying, paying, deleting and destructive commands wait for your yes.</li><li><strong>Won&#x27;t type secrets.</strong> It refuses to type anything that looks like an API key, access token, private key or card number.</li><li><strong>Fast by design.</strong> One shrunk screenshot per step, several actions per model call, and it waits for the screen to settle instead of a fixed delay.</li><li><strong>Free models.</strong> NVIDIA Nemotron through NVIDIA&#x27;s free API, or any OpenAI-compatible local server, with automatic fallback between them.</li><li><strong>Private by default.</strong> Screenshots are never saved unless you ask, and logs are text only.</li></ul>
+<h2 id="what-sidglide" style="margin-top:0">What it does</h2><p>Computer-use agents look at the screen and use the mouse and keyboard the way a person does, so they can work in apps that have no API. The best-known ones are tied to one company&#x27;s app and paid plans.</p><p>SidGlide is an independent, open-source take on the idea. You type a task in plain words, and it takes a screenshot, asks a vision model what to do next, and does it, step by step. It runs on NVIDIA&#x27;s free Nemotron models, on Google&#x27;s Gemini through its free tier, or on a model on your own computer, and it moves to the next one if one fails.</p>
+<ul><li><strong>You stay in charge.</strong> Press Escape twice to stop it from any window, move the mouse to take over, or type a line to redirect it mid-task.</li><li><strong>Asks before risky steps.</strong> Sending, posting, buying, paying, deleting and destructive commands wait for your yes.</li><li><strong>Won&#x27;t type secrets.</strong> It refuses to type anything that looks like an API key, access token, private key or card number.</li><li><strong>Fast by design.</strong> One shrunk screenshot per step, several actions per model call, and it waits for the screen to settle instead of a fixed delay.</li><li><strong>Free models.</strong> NVIDIA Nemotron through NVIDIA&#x27;s free API, Google Gemini&#x27;s free tier, or any OpenAI-compatible local server, with automatic fallback between them.</li><li><strong>Private by default.</strong> Screenshots are never saved unless you ask, and logs are text only.</li></ul>
 <h2 id="install-sidglide">Install</h2><h3>Install</h3><pre><code>git clone https://github.com/SidEra-Labs-HQ/sidglide
 cd sidglide
 pip install -e .</code></pre><h3>Try it safely</h3><pre><code>sidglide check

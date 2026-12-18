@@ -234,7 +234,7 @@
     "name": "SidGlide",
     "domain": "github.com/SidEra-Labs-HQ/sidglide",
     "url": "https://github.com/SidEra-Labs-HQ/sidglide",
-    "description": "Tell your computer what to do, and watch it happen. SidGlide looks at the screen, decides what to click and type, and does it while you watch, using free NVIDIA Nemotron models or a vision model on your own computer. You can stop it, take over or redirect it at any time, and it asks before anything that sends, buys, pays or deletes.",
+    "description": "Tell your computer what to do, and watch it happen. SidGlide looks at the screen, decides what to click and type, and does it while you watch, using free NVIDIA Nemotron models, Google Gemini's free tier or a vision model on your own computer. You can stop it, take over or redirect it at any time, and it asks before anything that sends, buys, pays or deletes.",
     "platform": "Python, Windows (primary), macOS, Linux",
     "repo": "https://github.com/SidEra-Labs-HQ/sidglide",
     "icon": "assets/projects/sidglide-96.png",
@@ -242,10 +242,10 @@
     "icon_dark": "assets/projects/sidglide-dark-96.png",
     "icon_dark_2x": "assets/projects/sidglide-dark-192.png",
     "headline": "SidGlide: tell your computer what to do",
-    "summary": "Free, open-source agent that clicks and types for you on screen, using NVIDIA Nemotron or a local model, with you in control.",
+    "summary": "Free, open-source agent that clicks and types for you on screen, using NVIDIA Nemotron, Gemini or a local model, with you in control.",
     "intro": [
       "Computer-use agents look at the screen and use the mouse and keyboard the way a person does, so they can work in apps that have no API. The best-known ones are tied to one company's app and paid plans.",
-      "SidGlide is an independent, open-source take on the idea. You type a task in plain words, and it takes a screenshot, asks a vision model what to do next, and does it, step by step. It runs on NVIDIA's free Nemotron models or on a model on your own computer, and it switches to the local model if NVIDIA's API fails."
+      "SidGlide is an independent, open-source take on the idea. You type a task in plain words, and it takes a screenshot, asks a vision model what to do next, and does it, step by step. It runs on NVIDIA's free Nemotron models, on Google's Gemini through its free tier, or on a model on your own computer, and it moves to the next one if one fails."
     ],
     "features": [
       [
@@ -266,7 +266,7 @@
       ],
       [
         "Free models",
-        "NVIDIA Nemotron through NVIDIA's free API, or any OpenAI-compatible local server, with automatic fallback between them."
+        "NVIDIA Nemotron through NVIDIA's free API, Google Gemini's free tier, or any OpenAI-compatible local server, with automatic fallback between them."
       ],
       [
         "Private by default",
@@ -302,6 +302,6 @@
     "language": "Python",
     "license": "MIT",
     "version": "0.1.0",
-    "keywords": "AI agents, computer use, NVIDIA Nemotron, local models, desktop automation"
+    "keywords": "AI agents, computer use, NVIDIA Nemotron, Gemini, local models, desktop automation"
   }
 ]
